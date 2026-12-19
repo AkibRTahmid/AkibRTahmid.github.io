@@ -1,21 +1,32 @@
 # Security Policy
 
+Thank you for helping keep **akibrtahmid.github.io** secure. This repository hosts a static academic portfolio website maintained by Md. Akib Rubayiet Tahmid.
+
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Because this is a continuously deployed static website hosted on GitHub Pages, only the latest live version on the `main` branch is actively maintained and supported with security updates.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version / Branch | Supported |
+| :--- | :---: |
+| `main` (Latest Live Site) | :white_check_mark: |
+| Older commits / forks | :x: |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security vulnerability, broken external resource, privacy concern, or potential issue on this website, **please do not disclose it publicly** in GitHub Issues.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Instead, please report it privately using one of the following methods:
+* **Email:** [akibrubayiettahmid@gmail.com](mailto:akibrubayiettahmid@gmail.com) *(Subject: "Security Report - akibrtahmid.github.io")*
+* **GitHub Private Vulnerability Reporting:** If enabled, use the **Security** tab of this repository to submit a private advisory.
+
+### What to Expect
+* **Response Time:** I aim to acknowledge receipt of your report within **48–72 hours**.
+* **Assessment & Fix:** If the issue is confirmed, I will work to resolve it promptly and deploy a fix to the `main` branch.
+* **Disclosure:** Please allow reasonable time for the issue to be addressed before sharing any details publicly.
+
+## Security Practices
+
+This site is built as a static HTML/CSS/JS portfolio with:
+* No server-side database or user authentication storage.
+* HTTPS enforced by default via GitHub Pages.
+* Third-party links configured with `rel="noopener noreferrer"` where applicable.
