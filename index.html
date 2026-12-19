@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,8 @@
   <!-- SEO / Sharing -->
   <meta name="description" content="Final-year B.Sc. (Hons) Agriculture researcher at NSTU, Bangladesh, studying wheat (BARI Gom 30) salinity tolerance and canopy physiology. Seeking MS / Graduate Research Assistantship, Fall 2027.">
   <meta name="author" content="Md. Akib Rubayiet Tahmid">
-  <meta name="theme-color" content="#1E4A32">
+  <meta name="theme-color" content="#2F5D3A">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://akibrtahmid.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akibrtahmid.github.io/">
@@ -42,32 +44,38 @@
   }
   </script>
 
+  <!-- Original First-Code Fonts: Playfair Display + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- Chart.js pinned to an exact version so a future major release can't break the chart -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <style>
     :root {
-      --chalk: #EEF0E9;
-      --paper: #F8F9F4;
-      --ink: #15211A;
-      --muted: #4D5A51;
-      --field: #1E4A32;
+      --chalk: #F6F1E7;
+      --paper: #ffffff;
+      --ink: #1f2923;
+      --muted: #526056;
+      --field: #2F5D3A;
+      --deep-forest: #1d3b24;
       --straw: #D9A441;
-      --clay: #6E5237;
-      --rule: #CBD1C4;
+      --clay: #6B4A2F;
+      --rule: #e2dbce;
+      --accent: #2F5D3A;
+      --nav-bg: rgba(246, 241, 231, 0.96);
 
+      /* salinity scale, used in the hero plot layout and the chart */
       --s0: #1E4A32;
       --s4: #4E7A3E;
       --s8: #A9A55A;
       --s12: #E2CE8E;
 
-      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,29 +85,30 @@
       font-family: var(--sans);
       background-color: var(--chalk);
       color: var(--ink);
-      line-height: 1.65;
-      font-size: 16px;
+      line-height: 1.7;
+      font-size: 15.5px;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
+    h1, h2, h3, h4, .serif-font { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
     a { color: inherit; }
-    section, header, footer { scroll-margin-top: 72px; }
+    section, header, footer { scroll-margin-top: 76px; }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
     .skip-link {
       position: absolute; left: -9999px; top: 8px;
       background: var(--field); color: #fff; padding: 8px 14px;
-      border-radius: 2px; z-index: 5000; font-size: 14px; text-decoration: none;
+      border-radius: 3px; z-index: 5000; font-size: 14px; text-decoration: none;
     }
     .skip-link:focus { left: 12px; }
+
     :focus-visible { outline: 3px solid var(--straw); outline-offset: 2px; }
 
     /* Navigation */
     nav.top-nav {
       position: sticky; top: 0; z-index: 1000;
-      background: rgba(238, 240, 233, 0.96);
+      background: var(--nav-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
     }
@@ -108,22 +117,25 @@
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
     }
     .nav-brand {
-      font-family: var(--serif); font-size: 19px; font-weight: 600;
-      color: var(--field); text-decoration: none; letter-spacing: 0.3px;
+      font-family: var(--serif); font-size: 18px; font-weight: 700;
+      color: var(--accent); text-decoration: none; letter-spacing: 0.4px;
     }
-    ul.nav-links { display: flex; list-style: none; gap: 24px; }
+    ul.nav-links { display: flex; list-style: none; gap: 20px; }
     ul.nav-links a {
-      font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink);
-      padding: 4px 0; border-bottom: 2px solid transparent;
+      font-size: 13.5px; font-weight: 500; text-decoration: none; color: var(--ink);
+      padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
     }
-    ul.nav-links a:hover { border-bottom-color: var(--straw); }
+    ul.nav-links a:hover, ul.nav-links a[aria-current="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--straw);
+    }
 
     .mobile-menu-btn {
       display: none; background: none; border: 1px solid var(--rule);
-      border-radius: 2px; padding: 6px 12px; font-size: 18px; cursor: pointer; color: var(--field);
+      border-radius: 4px; padding: 6px 12px; font-size: 18px; cursor: pointer; color: var(--accent);
     }
 
-    /* Combined Hero Banner (Field Photo Background) */
+    /* Hero Banner (Original Field Photo Background) */
     .hero-banner {
       position: relative;
       min-height: 450px;
@@ -132,7 +144,7 @@
       justify-content: center;
       text-align: center;
       padding: 64px 20px;
-      background: linear-gradient(rgba(21, 33, 26, 0.62), rgba(30, 74, 50, 0.78)),
+      background: linear-gradient(rgba(21, 33, 26, 0.62), rgba(29, 59, 36, 0.78)),
                   url('https://drive.google.com/thumbnail?id=1_dkSgprecnk393xnJUIYrwR0qTpCcWMH&sz=w1920') center/cover no-repeat;
       color: #ffffff;
     }
@@ -142,28 +154,28 @@
       color: var(--straw); font-weight: 600; margin-bottom: 12px;
     }
     .hero-banner h1 {
-      font-size: clamp(32px, 5vw, 52px); font-weight: 600;
-      margin-bottom: 14px; letter-spacing: 0.4px; line-height: 1.15; color: #fff;
+      font-size: clamp(32px, 5vw, 50px); font-weight: 700;
+      margin-bottom: 14px; letter-spacing: 0.4px; line-height: 1.18; color: #fff;
     }
     .hero-tagline {
-      font-size: clamp(16px, 2vw, 19px); color: #f2f5f0;
-      margin-bottom: 28px; line-height: 1.55; max-width: 38em; margin-left: auto; margin-right: auto;
+      font-size: clamp(15.5px, 2vw, 18px); color: #f2f5f0;
+      margin-bottom: 28px; line-height: 1.6; max-width: 40em; margin-left: auto; margin-right: auto;
     }
-    .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; align-items: center; }
     .btn-gold {
-      background-color: var(--straw); color: #15211A; padding: 12px 24px;
-      font-size: 14.5px; font-weight: 600; border-radius: 3px; text-decoration: none;
+      background-color: var(--straw); color: #15211A; padding: 11px 24px;
+      font-size: 14px; font-weight: 600; border-radius: 4px; text-decoration: none;
       transition: background 0.2s ease, transform 0.2s ease; display: inline-block;
     }
     .btn-gold:hover { background-color: #c49132; transform: translateY(-2px); }
     .btn-outline-light {
-      border: 1.5px solid #ffffff; color: #ffffff; padding: 11px 22px;
-      font-size: 14.5px; font-weight: 500; border-radius: 3px; text-decoration: none;
+      border: 1.5px solid #ffffff; color: #ffffff; padding: 10px 22px;
+      font-size: 14px; font-weight: 500; border-radius: 4px; text-decoration: none;
       transition: background 0.2s ease, transform 0.2s ease; display: inline-block;
     }
     .btn-outline-light:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
 
-    /* RCBD Schematic Strip below Hero */
+    /* RCBD Schematic Overview Strip */
     .overview-strip { padding: 48px 0 12px; }
     .overview-grid {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -173,15 +185,15 @@
     .plots-grid { display: grid; grid-template-columns: 58px repeat(4, 1fr); gap: 6px; }
     .plots-block { align-self: center; font-size: 13px; color: var(--muted); padding-right: 6px; }
     .plot-cell {
-      aspect-ratio: 1 / 0.85; border-radius: 2px;
+      aspect-ratio: 1 / 0.85; border-radius: 3px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
     }
-    .plot-cell b { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .plot-cell b { font-family: var(--serif); font-size: 24px; font-weight: 600; }
     .plot-cell small { font-size: 11px; margin-top: 2px; }
     .p0  { background: var(--s0);  color: #fff; }
     .p4  { background: var(--s4);  color: #fff; }
-    .p8  { background: var(--s8);  color: var(--ink); }
-    .p12 { background: var(--s12); color: var(--ink); }
+    .p8  { background: var(--s8);  color: #15211A; }
+    .p12 { background: var(--s12); color: #15211A; }
     .plots-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 0 64px; }
     .legend-item { font-size: 12.5px; line-height: 1.35; }
     .legend-item i { display: block; height: 6px; border-radius: 1px; margin-bottom: 5px; }
@@ -192,91 +204,98 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
     }
     .fact { border-top: 1px solid var(--rule); padding-top: 12px; }
-    .fact dt { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fact dd { font-family: var(--serif); font-size: 18px; line-height: 1.3; color: var(--field); }
+    .fact dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; font-weight: 600; }
+    .fact dd { font-family: var(--serif); font-size: 18px; line-height: 1.35; color: var(--accent); font-weight: 600; }
 
     /* Section scaffold */
     .sec {
       display: grid; grid-template-columns: 230px minmax(0, 1fr);
       gap: 24px 56px; padding: 64px 0; border-top: 1px solid var(--rule);
     }
-    .sec-head h2 { font-size: 30px; color: var(--field); margin-bottom: 8px; }
+    .sec-head h2 { font-size: 28px; color: var(--accent); margin-bottom: 8px; }
     .sec-head p { font-size: 14.5px; color: var(--muted); max-width: 22em; }
 
     /* About */
-    .about-text p { font-size: 16.5px; max-width: 38em; margin-bottom: 16px; }
+    .about-text p { font-size: 15.5px; max-width: 39em; margin-bottom: 16px; }
     .about-photo {
-      width: 150px; height: 150px; object-fit: cover; border-radius: 4px;
-      margin-top: 18px; background: #dfe5d8; display: block; border: 3px solid #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 155px; height: 155px; object-fit: cover; border-radius: 50%;
+      margin-top: 18px; background: #dfe5d8; display: block; border: 4px solid #fff;
+      box-shadow: 0 6px 18px rgba(47, 93, 58, 0.14);
     }
-    .skills { margin: 24px 0 28px; max-width: 38em; }
+    .skills { margin: 24px 0 28px; max-width: 39em; }
     .skills div {
       display: grid; grid-template-columns: 130px 1fr; gap: 16px;
-      padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px;
+      padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14.5px;
     }
     .skills div:last-child { border-bottom: 1px solid var(--rule); }
-    .skills dt { color: var(--muted); }
-    .skills dd { font-weight: 500; }
+    .skills dt { color: var(--muted); font-weight: 500; }
+    .skills dd { font-weight: 600; }
 
-    .thesis { border-top: 2px solid var(--field); padding-top: 18px; max-width: 38em; }
-    .thesis-status { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
-    .thesis h3 { font-size: 20px; font-style: italic; font-weight: 400; margin-bottom: 12px; line-height: 1.35; }
-    .thesis p { font-size: 15px; margin-bottom: 6px; color: var(--muted); }
-    .thesis p a { color: var(--field); font-weight: 600; text-decoration-color: var(--straw); text-underline-offset: 3px; }
+    .thesis { border-top: 2px solid var(--accent); padding-top: 18px; max-width: 39em; }
+    .thesis-status { font-size: 13px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+    .thesis h3 { font-size: 20px; font-style: italic; font-weight: 500; margin-bottom: 12px; line-height: 1.4; }
+    .thesis p { font-size: 14.5px; margin-bottom: 6px; color: var(--muted); }
+    .thesis p a { color: var(--accent); font-weight: 600; text-decoration-color: var(--straw); text-underline-offset: 3px; }
     .abstract-toggle-btn {
-      background: none; border: none; color: var(--field); font-weight: 600;
+      background: none; border: none; color: var(--accent); font-weight: 600;
       font-size: 14px; cursor: pointer; padding: 8px 0 0; font-family: inherit;
       text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px;
     }
-    .abstract-content { display: none; margin-top: 10px; font-size: 15px; color: var(--ink); line-height: 1.7; }
+    .abstract-content { display: none; margin-top: 10px; font-size: 14.5px; color: var(--ink); line-height: 1.7; }
 
     /* Research focus */
-    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .focus { cursor: pointer; }
     .focus img {
       width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
-      border-radius: 3px; background: #dfe5d8; margin-bottom: 12px;
+      border-radius: 4px; background: #dfe5d8; margin-bottom: 12px;
+      border: 1px solid var(--rule);
     }
-    .focus h3 { font-size: 19px; margin-bottom: 6px; color: var(--field); }
-    .focus p { font-size: 14.5px; color: var(--muted); }
+    .focus h3 { font-size: 18px; margin-bottom: 6px; color: var(--accent); }
+    .focus p { font-size: 14px; color: var(--muted); }
     .focus:hover h3 { text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px; }
 
     .glance {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
       border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 20px;
     }
-    .glance b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--field); line-height: 1.1; }
+    .glance b { display: block; font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.1; }
     .glance span { font-size: 13.5px; color: var(--muted); }
 
     /* Results */
-    .results-status { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-    .chart-container { position: relative; height: 340px; width: 100%; background: var(--paper); padding: 16px; border: 1px solid var(--rule); border-radius: 3px; }
-    .chart-caption { font-size: 13.5px; color: var(--muted); margin-top: 12px; max-width: 44em; }
+    .results-status { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; font-weight: 500; }
+    .chart-container {
+      position: relative; height: 340px; width: 100%;
+      background: var(--paper); padding: 18px; border: 1px solid var(--rule); border-radius: 6px;
+    }
+    .chart-caption { font-size: 13.5px; color: var(--muted); margin-top: 12px; max-width: 46em; }
 
     .data-details { margin-top: 14px; font-size: 14px; overflow-x: auto; }
-    .data-details summary { cursor: pointer; color: var(--field); font-weight: 600; }
+    .data-details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
     .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 520px; }
     .data-table th, .data-table td {
       padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rule);
       font-size: 14px; font-variant-numeric: tabular-nums;
     }
-    .data-table th { color: var(--muted); font-weight: 500; }
+    .data-table th { color: var(--muted); font-weight: 600; }
 
     .finding {
-      font-family: var(--serif); font-size: clamp(22px, 2.8vw, 28px); line-height: 1.25;
-      color: var(--field); margin: 36px 0 16px; max-width: 26em;
+      font-family: var(--serif); font-size: clamp(21px, 2.6vw, 27px); line-height: 1.3;
+      color: var(--accent); margin: 36px 0 16px; max-width: 26em; font-weight: 600;
     }
-    .observations { list-style: none; max-width: 42em; }
-    .observations li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15.5px; }
+    .observations { list-style: none; max-width: 44em; }
+    .observations li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; }
     .observations li:last-child { border-bottom: 1px solid var(--rule); }
 
     /* Gallery */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 205px; gap: 16px; }
     .gallery-item { display: grid; grid-template-rows: 1fr auto; gap: 8px; cursor: pointer; min-height: 0; }
     .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
-    .gallery-item img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; border-radius: 3px; background: #dfe5d8; }
-    .gallery-item figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+    .gallery-item img {
+      width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
+      border-radius: 4px; background: #dfe5d8; border: 1px solid var(--rule);
+    }
+    .gallery-item figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
     /* Timeline */
     .timeline { list-style: none; border-top: 1px solid var(--rule); }
@@ -284,77 +303,83 @@
       display: grid; grid-template-columns: 130px minmax(0, 1fr) 92px; gap: 24px;
       align-items: start; padding: 20px 0; border-bottom: 1px solid var(--rule);
     }
-    .tl-when b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; color: var(--field); }
-    .tl-when span { font-size: 13px; color: var(--muted); }
-    .tl-body h3 { font-size: 19px; margin-bottom: 4px; }
-    .tl-body p { font-size: 15px; color: var(--muted); max-width: 36em; }
-    .timeline-thumb { width: 92px; height: 92px; object-fit: cover; border-radius: 3px; cursor: pointer; background: #dfe5d8; display: block; }
+    .tl-when b { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--accent); }
+    .tl-when span { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .tl-body h3 { font-size: 18px; margin-bottom: 4px; }
+    .tl-body p { font-size: 14.5px; color: var(--muted); max-width: 38em; }
+    .timeline-thumb {
+      width: 92px; height: 92px; object-fit: cover; border-radius: 4px;
+      cursor: pointer; background: #dfe5d8; display: block; border: 1px solid var(--rule);
+    }
 
     /* Map */
-    #field-map { height: 360px; width: 100%; border-radius: 3px; border: 1px solid var(--rule); }
-    .map-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+    #field-map { height: 360px; width: 100%; border-radius: 6px; border: 1px solid var(--rule); }
+    .map-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
     /* Credentials */
     .table-scroll { overflow-x: auto; }
     .score-table { width: 100%; border-collapse: collapse; min-width: 560px; }
     .score-table th, .score-table td {
       padding: 13px 14px 13px 0; text-align: left; vertical-align: top;
-      border-bottom: 1px solid var(--rule); font-size: 15px;
+      border-bottom: 1px solid var(--rule); font-size: 14.5px;
     }
-    .score-table th { color: var(--muted); font-weight: 500; font-size: 14px; border-bottom: 2px solid var(--field); }
-    .score-table td:first-child { font-family: var(--serif); font-size: 16.5px; font-weight: 500; }
+    .score-table th { color: var(--muted); font-weight: 600; font-size: 13.5px; border-bottom: 2px solid var(--accent); }
+    .score-table td:first-child { font-family: var(--serif); font-size: 16px; font-weight: 600; }
     .cert-link, .score-table td a {
-      color: var(--field); font-weight: 600;
+      color: var(--accent); font-weight: 600;
       text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px;
     }
-    .cert-link:hover, .score-table td a:hover { text-decoration-color: var(--field); }
-    .folder-link { margin-top: 20px; font-size: 15px; }
+    .cert-link:hover, .score-table td a:hover { text-decoration-color: var(--accent); }
+    .folder-link { margin-top: 20px; font-size: 14.5px; }
 
     /* Leadership */
     .lead-list { list-style: none; border-top: 1px solid var(--rule); }
     .lead-row {
-      display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px;
+      display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 16px;
       align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule);
     }
-    .lead-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; background: #fff; border: 1px solid var(--rule); padding: 2px; }
-    .lead-row h3 { font-family: var(--sans); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-    .lead-row .lead-role { font-size: 14px; color: var(--muted); }
-    .lead-row .lead-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .lead-logo {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: contain;
+      background: #fff; border: 1px solid var(--rule); padding: 2px;
+    }
+    .lead-row h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .lead-row .lead-role { font-size: 13.5px; color: var(--accent); font-weight: 600; }
+    .lead-row .lead-date { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
     .more-leadership { display: none; }
     .toggle-lead-btn {
-      margin-top: 18px; background: none; border: 1px solid var(--field); color: var(--field);
-      padding: 9px 18px; border-radius: 3px; font-size: 14px; font-weight: 600;
+      margin-top: 18px; background: none; border: 1px solid var(--accent); color: var(--accent);
+      padding: 9px 18px; border-radius: 4px; font-size: 13.5px; font-weight: 600;
       cursor: pointer; font-family: inherit; transition: background 0.2s ease, color 0.2s ease;
     }
-    .toggle-lead-btn:hover { background: var(--field); color: #fff; }
+    .toggle-lead-btn:hover { background: var(--accent); color: var(--chalk); }
 
     /* Footer */
-    footer { background: var(--field); color: #EEF0E9; padding: 56px 0 32px; }
+    footer { background: var(--deep-forest); color: #EEF0E9; padding: 56px 0 32px; }
     .footer-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
-    footer h2 { font-size: 30px; margin-bottom: 12px; color: #fff; }
-    footer address { font-style: normal; font-size: 15px; color: #cfdacf; max-width: 26em; }
+    footer h2 { font-size: 28px; margin-bottom: 12px; color: var(--straw); }
+    footer address { font-style: normal; font-size: 14.5px; color: #d8e2dc; max-width: 26em; }
     .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .footer-links a, .footer-links button {
       background: none; border: none; cursor: pointer; font-family: inherit; text-align: left;
-      color: #fff; font-size: 15.5px; padding: 0;
+      color: #fff; font-size: 15px; padding: 0;
       text-decoration: underline; text-decoration-color: var(--straw);
       text-decoration-thickness: 2px; text-underline-offset: 5px;
     }
     .footer-links a:hover, .footer-links button:hover { text-decoration-color: #fff; }
-    .ref-note { font-size: 14px; color: #cfdacf; margin-top: 16px; }
+    .ref-note { font-size: 14px; color: #cfdacf; margin-top: 16px; font-style: italic; }
     .copyright { border-top: 1px solid rgba(255,255,255,0.18); margin-top: 40px; padding-top: 16px; font-size: 13px; color: #b3c3b6; }
 
     /* Lightbox */
     .lightbox-modal { display: none; position: fixed; z-index: 2000; inset: 0; background: rgba(12, 20, 15, 0.93); align-items: center; justify-content: center; padding: 20px; }
     .lightbox-content { max-width: 920px; max-height: 88vh; text-align: center; position: relative; }
-    .lightbox-img { max-width: 100%; max-height: 76vh; border-radius: 3px; }
+    .lightbox-img { max-width: 100%; max-height: 76vh; border-radius: 4px; }
     .lightbox-caption { color: #f2f5f0; font-size: 14.5px; margin-top: 12px; }
     .lightbox-close { position: absolute; top: -40px; right: 0; background: none; border: none; color: #fff; font-size: 32px; cursor: pointer; line-height: 1; }
 
     /* Toast + back to top */
     .toast {
-      visibility: hidden; min-width: 240px; background: var(--ink); color: #fff;
-      text-align: center; border-radius: 3px; padding: 12px 16px; position: fixed; z-index: 3000;
+      visibility: hidden; min-width: 240px; background: var(--deep-forest); color: #fff;
+      text-align: center; border-radius: 4px; padding: 12px 16px; position: fixed; z-index: 3000;
       bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 14px;
       border-bottom: 3px solid var(--straw);
     }
@@ -362,12 +387,58 @@
     @keyframes fadeToast { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
     .back-to-top {
       position: fixed; bottom: 24px; right: 24px; width: 42px; height: 42px;
-      background: var(--field); color: #fff; border-radius: 3px;
+      background: var(--field); color: #fff; border-radius: 50%;
+      border: 1.5px solid var(--straw);
       display: flex; align-items: center; justify-content: center;
       text-decoration: none; font-size: 18px; z-index: 999;
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .back-to-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --chalk: #0F1812;
+        --paper: #17251C;
+        --ink: #E9EEE5;
+        --muted: #A9B8AC;
+        --field: #24583B;
+        --deep-forest: #0a140e;
+        --accent: #9CCBA8;
+        --straw: #D9B35A;
+        --rule: #2B3A30;
+        --nav-bg: rgba(15, 24, 18, 0.94);
+        --s0: #2F7D52;
+        --s4: #6A9A55;
+        --s8: #B7B168;
+        --s12: #E6D49A;
+      }
+      .p4 { color: #0F1812; }
+      .about-photo, .focus img, .gallery-item img, .timeline-thumb { background: #1c2a21; }
+    }
+
+    /* Print styles */
+    @media print {
+      nav.top-nav, .back-to-top, .toast, .lightbox-modal, #map-section, .skip-link,
+      .mobile-menu-btn, .hero-buttons { display: none !important; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      .hero-banner { background: none !important; color: #000; min-height: auto; padding: 20px 0; }
+      .hero-banner h1, .hero-tagline { color: #000; }
+      .sec { padding: 20px 0; break-inside: avoid; }
+      .plot-cell, .legend-item i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .gallery-grid, .focus img { display: none !important; }
+      footer { background: none; color: #000; padding: 20px 0; }
+      footer h2, footer address, .ref-note, .copyright { color: #000; }
+      .footer-links a, .footer-links button { color: #000; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
     @media (max-width: 960px) {
       .mobile-menu-btn { display: block; }
@@ -393,7 +464,7 @@
       .tl-when { grid-column: 1 / -1; }
       .tl-body { grid-column: 1; grid-row: 2; }
       .timeline-thumb { width: 78px; height: 78px; grid-column: 2; grid-row: 2; }
-      .lead-row { grid-template-columns: 40px 1fr; }
+      .lead-row { grid-template-columns: 42px 1fr; }
       .lead-row .lead-date { grid-column: 2; text-align: left; }
       .skills div { grid-template-columns: 1fr; gap: 0; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -415,6 +486,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#outputs">Outputs</a></li>
         <li><a href="#fieldwork">Fieldwork</a></li>
         <li><a href="#credentials">Credentials</a></li>
         <li><a href="#leadership">Leadership</a></li>
@@ -423,7 +495,7 @@
     </div>
   </nav>
 
-  <!-- Combined Hero Banner with Field Photo -->
+  <!-- Hero Banner (Field Photo Background + Original Gold Buttons) -->
   <header class="hero-banner">
     <div class="hero-banner-content">
       <div class="hero-pretitle">Agronomic Field Research • Wheat Stress Physiology</div>
@@ -434,6 +506,7 @@
       <div class="hero-buttons">
         <a href="https://drive.google.com/open?id=1MXVELChBu2d02aOgDceQfdStmS7F8fSA" target="_blank" rel="noopener noreferrer" class="btn-gold">Download Curriculum Vitae (PDF)</a>
         <a href="#results" class="btn-outline-light">View Experimental Findings</a>
+        <a href="mailto:akibrubayiettahmid@gmail.com" class="btn-outline-light">Email Me</a>
       </div>
     </div>
   </header>
@@ -446,7 +519,7 @@
         <div class="overview-grid">
           <figure class="plots">
             <div class="plots-grid" role="img"
-                 aria-label="Schematic of the randomized complete block layout: three blocks, each holding four salinity regimes of 0, 4, 8 and 12 dS per metre.">
+                 aria-label="Schematic of the randomized complete block layout: three blocks, each holding four salinity regimes of 0, 4, 8 and 12 dS per metre in a different random order.">
               <span class="plots-block" aria-hidden="true">Block I</span>
               <div class="plot-cell p8" aria-hidden="true"><b>8</b><small>dS/m</small></div>
               <div class="plot-cell p0" aria-hidden="true"><b>0</b><small>dS/m</small></div>
@@ -471,7 +544,7 @@
               <div class="legend-item"><i style="background: var(--s8);"></i><strong>8 dS/m</strong><br><span>2.94 t/ha</span></div>
               <div class="legend-item"><i style="background: var(--s12);"></i><strong>12 dS/m</strong><br><span>1.82 t/ha</span></div>
             </div>
-            <figcaption>Randomized complete block (RCBD) layout: 2025–26 preliminary trial means.</figcaption>
+            <figcaption>Randomized complete block (RCBD) layout: 2025–26 preliminary trial means (BARI Gom 30).</figcaption>
           </figure>
 
           <dl class="facts">
@@ -486,10 +559,10 @@
       <!-- About -->
       <section id="about" class="sec">
         <div class="sec-head">
-          <h2>Academic profile</h2>
+          <h2>Academic Profile</h2>
           <img src="https://lh3.googleusercontent.com/a/ACg8ocLD_n1TfP1atbapgeCzOzqnqlWc-tvGIJkvND6DmyNnfkFWx3H2=s432-c-no"
-               onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%231E4A32%22/%3E%3Ctext x=%22100%22 y=%22122%22 font-size=%2276%22 text-anchor=%22middle%22 fill=%22%23EEF0E9%22 font-family=%22Georgia,serif%22%3EAT%3C/text%3E%3C/svg%3E';"
-               alt="Portrait of Akib Rubayiet Tahmid" class="about-photo" width="150" height="150">
+               onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%232F5D3A%22/%3E%3Ctext x=%22100%22 y=%22122%22 font-size=%2276%22 text-anchor=%22middle%22 fill=%22%23F6F1E7%22 font-family=%22Georgia,serif%22%3EAT%3C/text%3E%3C/svg%3E';"
+               alt="Portrait of Akib Rubayiet Tahmid" class="about-photo" width="155" height="155">
         </div>
         <div class="about-text">
           <p>
@@ -508,7 +581,7 @@
           </dl>
 
           <div class="thesis">
-            <p class="thesis-status">Ongoing undergraduate thesis. In progress, defense expected early 2027.</p>
+            <p class="thesis-status">Ongoing undergraduate thesis • Defense expected early 2027</p>
             <h3>"Evaluation of Morpho-Physiological Traits and Yield Stability in Wheat (<em>Triticum aestivum</em> L., cv. BARI Gom 30) Under Variable Coastal Salinity Gradients."</h3>
             <p><strong>Supervisor:</strong> <a href="https://nstu.edu.bd/departments/AGRI/teacher/profile/70" target="_blank" rel="noopener noreferrer">Dr. Kawsar Hossain</a>, Assistant Professor, Department of Agriculture, NSTU.</p>
             <p><strong>Field data:</strong> 2025–26 rabi season yield trial.</p>
@@ -523,7 +596,7 @@
       <!-- Research focus -->
       <section id="research" class="sec">
         <div class="sec-head">
-          <h2>Wheat research focus</h2>
+          <h2>Wheat Research Focus</h2>
           <p>Core experimental components evaluating <em>Triticum aestivum</em> L. (cv. BARI Gom 30) under saline field gradients.</p>
         </div>
         <div>
@@ -534,7 +607,7 @@
               <img src="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w800"
                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I=s800';"
                    alt="Wheat plot bed layout in the RCBD field trial" loading="lazy">
-              <h3>Plot architecture and RCBD setup</h3>
+              <h3>Plot Architecture &amp; RCBD Setup</h3>
               <p>Randomized Complete Block Design (RCBD) field layouts to evaluate emergence uniformity and seedling survival under controlled saline regimes.</p>
             </article>
 
@@ -544,7 +617,7 @@
               <img src="https://drive.google.com/thumbnail?id=154NBTHnih9a5YwRCdDInK6FOEF1ll1qs&sz=w800"
                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/154NBTHnih9a5YwRCdDInK6FOEF1ll1qs=s800';"
                    alt="Salinity irrigation treatments in the wheat trial" loading="lazy">
-              <h3>Salinity irrigation and in-field trials</h3>
+              <h3>Salinity Irrigation &amp; In-Field Trials</h3>
               <p>Executing scheduled irrigation treatments, monitoring electrical conductivity (EC), and tracking vegetative vigor during stress exposure.</p>
             </article>
 
@@ -554,7 +627,7 @@
               <img src="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w800"
                    onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q=s800';"
                    alt="Green wheat canopy growth across treatment blocks" loading="lazy">
-              <h3>Canopy and morphological traits</h3>
+              <h3>Canopy &amp; Morphological Traits</h3>
               <p>Systematic measurement of plant height, flag leaf dimensions, productive tillers per hill, and green canopy persistence across treatment blocks.</p>
             </article>
           </div>
@@ -571,11 +644,11 @@
       <!-- Results -->
       <section id="results" class="sec">
         <div class="sec-head">
-          <h2>Results and trait data</h2>
+          <h2>Results &amp; Trait Data</h2>
           <p>Preliminary field observations from the 2025–26 rabi season yield trial, under variable soil salinity (EC).</p>
         </div>
         <div>
-          <p class="results-status">2025–26 rabi season trial. Preliminary.</p>
+          <p class="results-status">2025–26 rabi season trial • Preliminary</p>
           <div class="chart-container">
             <canvas id="salinityChart" role="img"
                     aria-label="Combo chart showing grain yield and 1000-grain weight across salinity levels."></canvas>
@@ -614,10 +687,25 @@
         </div>
       </section>
 
+      <!-- Research outputs -->
+      <section id="outputs" class="sec">
+        <div class="sec-head">
+          <h2>Research Outputs</h2>
+          <p>Publications, posters, and presentations.</p>
+        </div>
+        <div>
+          <ul class="observations">
+            <li>
+              <strong>Undergraduate thesis (in preparation).</strong> Evaluation of morpho-physiological traits and yield stability in wheat (<em>Triticum aestivum</em> L., cv. BARI Gom 30) under variable coastal salinity gradients. Supervisor: Dr. Kawsar Hossain, NSTU. Defense expected early 2027.
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <!-- Fieldwork -->
       <section id="fieldwork" class="sec">
         <div class="sec-head">
-          <h2>Field trial documentation</h2>
+          <h2>Field Trial Documentation</h2>
           <p>Select any photo to view it larger.</p>
         </div>
         <div class="gallery-grid">
@@ -680,7 +768,7 @@
       <!-- Timeline -->
       <section id="timeline" class="sec">
         <div class="sec-head">
-          <h2>Wheat phenological staging</h2>
+          <h2>Wheat Phenological Staging</h2>
           <p>Progression of the 2025–26 experimental crop, from seedbed setup to harvest evaluation.</p>
         </div>
         <ol class="timeline">
@@ -738,7 +826,7 @@
       <!-- Map -->
       <section id="map-section" class="sec">
         <div class="sec-head">
-          <h2>Research trial station</h2>
+          <h2>Research Trial Station</h2>
           <p>Use the map controls (top right) to switch between satellite imagery and street map.</p>
         </div>
         <div>
@@ -750,7 +838,7 @@
       <!-- Credentials -->
       <section id="credentials" class="sec">
         <div class="sec-head">
-          <h2>Credentials and certifications</h2>
+          <h2>Credentials &amp; Certifications</h2>
           <p>Degree status, accredited specializations, and verified technical competencies.</p>
         </div>
         <div>
@@ -811,7 +899,7 @@
       <!-- Leadership -->
       <section id="leadership" class="sec">
         <div class="sec-head">
-          <h2>Leadership and service</h2>
+          <h2>Leadership &amp; Service</h2>
           <p>Organizational leadership positions across academic bodies.</p>
         </div>
         <div>
@@ -906,8 +994,10 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    // Footer year stays current automatically
     document.getElementById('yr').textContent = new Date().getFullYear();
 
+    // Mobile menu
     var menuBtn = document.getElementById('menuBtn');
     var navLinks = document.getElementById('navLinks');
     function setMenu(open) {
@@ -917,6 +1007,7 @@
     menuBtn.addEventListener('click', function () { setMenu(!navLinks.classList.contains('active')); });
     navLinks.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
+    // Abstract toggle
     document.getElementById('abstractBtn').addEventListener('click', function () {
       var box = document.getElementById('thesisAbstract');
       var open = box.style.display === 'block';
@@ -925,6 +1016,7 @@
       this.textContent = open ? '+ Read research abstract' : '− Hide abstract';
     });
 
+    // Leadership toggle
     document.getElementById('leadToggleBtn').addEventListener('click', function () {
       var more = document.getElementById('moreLead');
       var open = more.style.display === 'block';
@@ -933,6 +1025,7 @@
       this.textContent = open ? '+ View additional roles' : '− Show fewer';
     });
 
+    // Lightbox
     var lightbox = document.getElementById('lightboxModal');
     var lightboxImg = document.getElementById('lightboxImg');
     var lastFocus = null;
@@ -964,6 +1057,7 @@
     lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox(); });
 
+    // Copy email
     document.getElementById('copyEmailBtn').addEventListener('click', function () {
       var email = 'akibrubayiettahmid@gmail.com';
       var toast = document.getElementById('toast');
@@ -975,10 +1069,12 @@
       }
     });
 
+    // Back to top
     window.addEventListener('scroll', function () {
       document.getElementById('backToTop').classList.toggle('show', window.scrollY > 350);
     }, { passive: true });
 
+    // Map
     document.addEventListener('DOMContentLoaded', function () {
       if (typeof L === 'undefined') return;
       var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' });
@@ -991,12 +1087,40 @@
       setTimeout(function () { map.invalidateSize(); }, 600);
     });
 
-    document.addEventListener('DOMContentLoaded', function () {
+    // Highlight current section in navigation
+    (function () {
+      var links = {};
+      document.querySelectorAll('ul.nav-links a').forEach(function (a) {
+        links[a.getAttribute('href').slice(1)] = a;
+      });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+          if (links[en.target.id]) links[en.target.id].setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      Object.keys(links).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
+
+    // Theme-aware Chart.js with visible top-left legend
+    var salinityChart = null;
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    function buildChart() {
       if (typeof Chart === 'undefined') return;
-      Chart.defaults.font.family = "'Instrument Sans', sans-serif";
-      Chart.defaults.color = '#4D5A51';
-      var ctx = document.getElementById('salinityChart').getContext('2d');
-      new Chart(ctx, {
+      if (salinityChart) salinityChart.destroy();
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.color = cssVar('--muted');
+      var ink = cssVar('--ink');
+      var rule = cssVar('--rule');
+      var accent = cssVar('--accent');
+      salinityChart = new Chart(document.getElementById('salinityChart').getContext('2d'), {
         type: 'bar',
         data: {
           labels: ['Control (0 dS/m)', 'Low (4 dS/m)', 'Moderate (8 dS/m)', 'High (12 dS/m)'],
@@ -1004,8 +1128,8 @@
             {
               label: 'Grain yield (t/ha)',
               data: [4.42, 3.86, 2.94, 1.82],
-              backgroundColor: ['#1E4A32', '#4E7A3E', '#A9A55A', '#E2CE8E'],
-              borderColor: 'rgba(21, 33, 26, 0.25)',
+              backgroundColor: [cssVar('--s0'), cssVar('--s4'), cssVar('--s8'), cssVar('--s12')],
+              borderColor: 'rgba(128, 128, 128, 0.35)',
               borderWidth: 1,
               borderRadius: 2,
               yAxisID: 'y'
@@ -1014,8 +1138,8 @@
               type: 'line',
               label: '1000-grain weight (g)',
               data: [44.8, 41.2, 35.6, 28.4],
-              borderColor: '#15211A',
-              backgroundColor: '#15211A',
+              borderColor: ink,
+              backgroundColor: ink,
               borderWidth: 2,
               pointRadius: 4,
               tension: 0.25,
@@ -1027,17 +1151,42 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            y: { type: 'linear', position: 'left', title: { display: true, text: 'Grain yield, bars (t/ha)', color: '#1E4A32', font: { weight: '600' } }, grid: { color: 'rgba(21, 33, 26, 0.08)' }, min: 0, max: 6 },
-            y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '1000-grain weight, line (g)', color: '#15211A', font: { weight: '600' } }, min: 15, max: 55 },
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: 'Grain yield, bars (t/ha)', color: accent, font: { weight: '600' } },
+              grid: { color: rule },
+              min: 0,
+              max: 6
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: '1000-grain weight, line (g)', color: ink, font: { weight: '600' } },
+              min: 15,
+              max: 55
+            },
             x: { grid: { display: false } }
           },
           plugins: {
-            legend: { display: true, position: 'top', align: 'start', labels: { boxWidth: 12, usePointStyle: true } },
+            legend: {
+              display: true,
+              position: 'top',
+              align: 'start',
+              labels: { boxWidth: 12, usePointStyle: true }
+            },
             tooltip: { mode: 'index', intersect: false }
           }
         }
       });
-    });
+    }
+    document.addEventListener('DOMContentLoaded', buildChart);
+    if (window.matchMedia) {
+      var schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      if (schemeQuery.addEventListener) schemeQuery.addEventListener('change', buildChart);
+    }
   </script>
 </body>
 </html>
+```[cite: 8]
