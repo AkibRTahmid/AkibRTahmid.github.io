@@ -4,1414 +4,1087 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MD. AKIB RUBAYIET TAHMID | Agronomic Research & Academic Profile</title>
-  
+
+  <!-- SEO / Sharing -->
+  <meta name="description" content="Final-year B.Sc. (Hons) Agriculture researcher at NSTU, Bangladesh, studying wheat salinity tolerance and canopy physiology. Seeking MS / Graduate Research Assistantship, Fall 2027.">
+  <meta name="author" content="Md. Akib Rubayiet Tahmid">
+  <meta name="theme-color" content="#1E4A32">
+  <link rel="canonical" href="https://akibrtahmid.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akibrtahmid.github.io/">
+  <meta property="og:title" content="Md. Akib Rubayiet Tahmid | Wheat Salinity Stress Researcher">
+  <meta property="og:description" content="Agronomic field research on wheat under coastal salinity gradients. B.Sc. (Hons) Agriculture, NSTU. Seeking MS / Graduate RA positions, Fall 2027.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://akibrtahmid.github.io/">
+  <meta name="twitter:title" content="Md. Akib Rubayiet Tahmid | Wheat Salinity Stress Researcher">
+  <meta name="twitter:description" content="Agronomic field research on wheat under coastal salinity gradients. B.Sc. (Hons) Agriculture, NSTU. Seeking MS / Graduate RA positions, Fall 2027.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Md. Akib Rubayiet Tahmid",
+    "url": "https://akibrtahmid.github.io/",
+    "jobTitle": "Undergraduate Researcher in Agriculture",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Noakhali Science and Technology University",
+      "url": "https://nstu.edu.bd/"
+    },
+    "knowsAbout": ["Wheat salinity tolerance", "Crop stress physiology", "Canopy phenotyping", "Field experimental design", "R", "IBM SPSS", "QGIS"],
+    "sameAs": [
+      "https://akibrtahmid.github.io/",
+      "https://www.linkedin.com/in/akib-rubayiet-tahmid",
+      "https://www.researchgate.net/profile/Akib-Tahmid?ev=hdr_xprf",
+      "https://github.com/AkibRTahmid"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- Chart.js pinned to an exact version so a future major release can't break the chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <style>
     :root {
-      --primary-green: #2F5D3A;
-      --deep-forest: #1d3b24;
-      --warm-cream: #F6F1E7;
-      --golden-wheat: #D9A441;
-      --soil-brown: #6B4A2F;
-      --text-dark: #1f2923;
-      --text-muted: #526056;
-      --card-bg: #ffffff;
-      --border-soft: #e2dbce;
+      --chalk: #EEF0E9;
+      --paper: #F8F9F4;
+      --ink: #15211A;
+      --muted: #4D5A51;
+      --field: #1E4A32;
+      --straw: #C79A3B;
+      --clay: #6E5237;
+      --rule: #CBD1C4;
+
+      /* salinity scale, used in the hero plot layout and the chart */
+      --s0: #1E4A32;
+      --s4: #4E7A3E;
+      --s8: #A9A55A;
+      --s12: #E2CE8E;
+
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--warm-cream);
-      color: var(--text-dark);
-      line-height: 1.7;
-      font-size: 15.5px;
+      font-family: var(--sans);
+      background-color: var(--chalk);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, .serif-font {
-      font-family: 'Playfair Display', Georgia, serif;
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
+    a { color: inherit; }
+    section, header, footer { scroll-margin-top: 72px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--field); color: #fff; padding: 8px 14px;
+      border-radius: 2px; z-index: 5000; font-size: 14px; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    :focus-visible { outline: 3px solid var(--straw); outline-offset: 2px; }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
-    section {
-      scroll-margin-top: 85px;
-    }
-
+    /* Navigation */
     nav.top-nav {
-      position: sticky;
-      top: 0;
-      background-color: rgba(246, 241, 231, 0.98);
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(238, 240, 233, 0.96);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 12px 24px;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      border-bottom: 1px solid var(--rule);
     }
-
-    nav.top-nav .nav-brand {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--primary-green);
-      text-decoration: none;
-      letter-spacing: 0.5px;
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
     }
-
-    .nav-menu-wrapper {
-      display: flex;
-      align-items: center;
+    .nav-brand {
+      font-family: var(--serif); font-size: 19px; font-weight: 600;
+      color: var(--field); text-decoration: none;
     }
-
-    nav.top-nav ul.nav-links {
-      display: flex;
-      list-style: none;
-      gap: 18px;
+    ul.nav-links { display: flex; list-style: none; gap: 24px; }
+    ul.nav-links a {
+      font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink);
+      padding: 4px 0; border-bottom: 2px solid transparent;
     }
-
-    nav.top-nav a {
-      color: var(--text-dark);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: color 0.2s ease;
-      cursor: pointer;
-    }
-
-    nav.top-nav a:hover {
-      color: var(--golden-wheat);
-    }
+    ul.nav-links a:hover { border-bottom-color: var(--straw); }
 
     .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--border-soft);
-      border-radius: 4px;
-      padding: 6px 10px;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--primary-green);
+      display: none; background: none; border: 1px solid var(--rule);
+      border-radius: 2px; padding: 6px 12px; font-size: 18px; cursor: pointer; color: var(--field);
     }
 
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 460px;
-      height: 55vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-      background: linear-gradient(rgba(29, 59, 36, 0.60), rgba(29, 59, 36, 0.72)), 
-                  url('https://drive.google.com/thumbnail?id=1_dkSgprecnk393xnJUIYrwR0qTpCcWMH&sz=w1920') center/cover no-repeat;
-      color: #ffffff;
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 64px; align-items: center;
     }
-
-    .hero-content {
-      max-width: 840px;
-      animation: fadeIn 0.8s ease-out;
-    }
-
-    .hero-pretitle {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--golden-wheat);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
     .hero h1 {
-      font-size: clamp(28px, 4.5vw, 44px);
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-      line-height: 1.25;
+      font-size: clamp(42px, 6.2vw, 74px);
+      font-weight: 500; letter-spacing: -0.015em; line-height: 1.02;
+      color: var(--field); margin-bottom: 22px;
+    }
+    .hero-lede {
+      font-family: var(--serif); font-size: clamp(20px, 2.3vw, 26px);
+      line-height: 1.4; max-width: 30em; margin-bottom: 16px;
+    }
+    .hero-status { font-size: 16px; color: var(--muted); max-width: 34em; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+
+    .btn-primary {
+      background: var(--field); color: #fff; padding: 12px 22px;
+      font-size: 15px; font-weight: 600; border-radius: 2px; text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .btn-primary:hover { background: #163a27; }
+    .btn-text {
+      font-size: 15px; font-weight: 600; color: var(--field);
+      text-decoration: underline; text-decoration-color: var(--straw);
+      text-decoration-thickness: 2px; text-underline-offset: 5px;
+    }
+    .btn-text:hover { text-decoration-color: var(--field); }
+
+    /* Plot layout (the hero visual) */
+    .plots { margin: 0; }
+    .plots-grid {
+      display: grid; grid-template-columns: 58px repeat(4, 1fr); gap: 6px;
+    }
+    .plots-block {
+      align-self: center; font-size: 13px; color: var(--muted); padding-right: 6px;
+    }
+    .plot-cell {
+      aspect-ratio: 1 / 0.9; border-radius: 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      line-height: 1.1;
+    }
+    .plot-cell b { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+    .plot-cell small { font-size: 11.5px; margin-top: 2px; }
+    .p0  { background: var(--s0);  color: #fff; }
+    .p4  { background: var(--s4);  color: #fff; }
+    .p8  { background: var(--s8);  color: var(--ink); }
+    .p12 { background: var(--s12); color: var(--ink); }
+
+    .plots-legend {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin: 16px 0 0 64px;
+    }
+    .legend-item { font-size: 13px; line-height: 1.35; }
+    .legend-item i { display: block; height: 6px; border-radius: 1px; margin-bottom: 6px; }
+    .legend-item span { color: var(--muted); }
+    .legend-item strong { font-weight: 600; }
+    .plots figcaption {
+      margin: 16px 0 0 64px; font-size: 13px; color: var(--muted); max-width: 36em;
     }
 
-    .hero-tagline {
-      font-size: clamp(15px, 2vw, 17.5px);
-      font-weight: 400;
-      color: #f7faf8;
-      margin-bottom: 24px;
-      line-height: 1.6;
+    /* Facts strip */
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+      border-top: 1px solid var(--rule); padding-top: 22px; margin-top: 56px;
     }
+    .fact dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .fact dd { font-family: var(--serif); font-size: 18px; line-height: 1.35; }
 
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    /* Section scaffold */
+    .sec {
+      display: grid; grid-template-columns: 230px minmax(0, 1fr);
+      gap: 24px 56px; padding: 72px 0; border-top: 1px solid var(--rule);
     }
+    .sec-head h2 { font-size: 30px; color: var(--field); margin-bottom: 8px; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); max-width: 22em; }
 
-    .btn-gold {
-      background-color: var(--golden-wheat);
-      color: #1a1a1a;
-      padding: 10px 22px;
-      font-size: 13.5px;
-      font-weight: 600;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: all 0.25s;
-      display: inline-block;
+    /* About */
+    .about-text p { font-size: 17px; max-width: 38em; margin-bottom: 16px; }
+    .about-photo {
+      width: 150px; height: 150px; object-fit: cover; border-radius: 2px;
+      margin-top: 22px; background: #dfe5d8; display: block;
     }
-
-    .btn-gold:hover {
-      background-color: #c49132;
-      transform: translateY(-2px);
+    .skills { margin: 26px 0 30px; max-width: 38em; }
+    .skills div {
+      display: grid; grid-template-columns: 130px 1fr; gap: 16px;
+      padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px;
     }
+    .skills div:last-child { border-bottom: 1px solid var(--rule); }
+    .skills dt { color: var(--muted); }
+    .skills dd { font-weight: 500; }
 
-    .btn-outline {
-      border: 1px solid #ffffff;
-      color: #ffffff;
-      padding: 10px 20px;
-      font-size: 13.5px;
-      font-weight: 500;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: all 0.25s;
-      display: inline-block;
-      cursor: pointer;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-2px);
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 55px 24px;
-    }
-
-    .section-title {
-      font-size: 27px;
-      color: var(--primary-green);
-      margin-bottom: 6px;
-      line-height: 1.4;
-      padding-top: 6px;
-    }
-
-    .section-subtitle {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-    }
-
-    /* About Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .about-avatar {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(47, 93, 58, 0.12);
-    }
-
-    .about-text p {
-      font-size: 15px;
-      color: #2b362e;
-      margin-bottom: 14px;
-      line-height: 1.75;
-      text-align: left;
-    }
-
-    .skills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 20px 0;
-    }
-
-    .skill-badge {
-      background: #f0ebe1;
-      border: 1px solid var(--border-soft);
-      padding: 5px 12px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary-green);
-    }
-
-    .supervisor-card {
-      background: var(--card-bg);
-      border-left: 4px solid var(--primary-green);
-      padding: 18px 20px;
-      border-radius: 0 6px 6px 0;
-      margin-top: 15px;
-      border-top: 1px solid var(--border-soft);
-      border-right: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .supervisor-card h5 {
-      font-size: 15px;
-      color: var(--primary-green);
-    }
-
-    .supervisor-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin: 0;
-      text-align: left;
-    }
-
+    .thesis { border-top: 2px solid var(--field); padding-top: 18px; max-width: 38em; }
+    .thesis-status { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+    .thesis h3 { font-size: 21px; font-style: italic; font-weight: 400; margin-bottom: 12px; line-height: 1.35; }
+    .thesis p { font-size: 15px; margin-bottom: 6px; color: var(--muted); }
+    .thesis p a { color: var(--field); font-weight: 600; text-decoration-color: var(--straw); text-underline-offset: 3px; }
     .abstract-toggle-btn {
-      background: none;
-      border: none;
-      color: var(--soil-brown);
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-      padding: 6px 0 0;
-      display: inline-block;
+      background: none; border: none; color: var(--field); font-weight: 600;
+      font-size: 14px; cursor: pointer; padding: 8px 0 0; font-family: inherit;
+      text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px;
     }
-
-    .abstract-toggle-btn:hover {
-      text-decoration: underline;
-    }
-
     .abstract-content {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-soft);
-      font-size: 13px;
-      color: #4b554e;
-      line-height: 1.65;
+      display: none; margin-top: 10px; font-size: 15px; color: var(--ink); line-height: 1.7;
     }
 
-    /* 3 Distinct Research Focus Cards */
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    /* Research focus */
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .focus { cursor: pointer; }
+    .focus img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+      border-radius: 2px; background: #dfe5d8; margin-bottom: 14px;
     }
+    .focus h3 { font-size: 20px; margin-bottom: 6px; color: var(--field); }
+    .focus p { font-size: 14.5px; color: var(--muted); }
+    .focus:hover h3 { text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px; }
 
-    .research-card {
-      background: var(--card-bg);
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      cursor: pointer;
+    .glance {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      border-top: 1px solid var(--rule); margin-top: 44px; padding-top: 20px;
     }
+    .glance b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--field); line-height: 1.1; }
+    .glance span { font-size: 13.5px; color: var(--muted); }
 
-    .research-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(47, 93, 58, 0.08);
-    }
+    /* Results */
+    .results-status { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .chart-container { position: relative; height: 340px; width: 100%; }
+    .chart-caption { font-size: 13.5px; color: var(--muted); margin-top: 14px; max-width: 44em; }
 
-    .research-card img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border-soft);
-      display: block;
-      background-color: #f1ede4;
+    .data-details { margin-top: 14px; font-size: 14px; overflow-x: auto; }
+    .data-details summary { cursor: pointer; color: var(--field); font-weight: 600; font-size: 14px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 520px; }
+    .data-table th, .data-table td {
+      padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rule);
+      font-size: 14px; font-variant-numeric: tabular-nums;
     }
+    .data-table th { color: var(--muted); font-weight: 500; }
 
-    .research-card-content {
-      padding: 18px 16px;
-      flex: 1;
+    .finding {
+      font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.25;
+      color: var(--field); margin: 40px 0 18px; max-width: 24em;
     }
-
-    .research-card-content h4 {
-      font-size: 16.5px;
-      color: var(--primary-green);
-      margin-bottom: 8px;
-      line-height: 1.35;
-      font-weight: 700;
-    }
-
-    .research-card-content p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      text-align: left;
-    }
-
-    /* Results Section */
-    .results-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 24px;
-      margin: 30px 0;
-    }
-
-    .chart-container {
-      position: relative;
-      height: 330px;
-      width: 100%;
-    }
-
-    .results-analysis-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .results-analysis-box h4 {
-      font-size: 16px;
-      color: var(--primary-green);
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .results-analysis-box ul {
-      padding-left: 20px;
-      font-size: 14px;
-      color: #334138;
-      line-height: 1.7;
-    }
-
-    .results-analysis-box li {
-      margin-bottom: 8px;
-    }
+    .observations { list-style: none; max-width: 42em; }
+    .observations li { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 15.5px; }
+    .observations li:last-child { border-bottom: 1px solid var(--rule); }
 
     /* Gallery */
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 210px; gap: 18px;
     }
-
-    .gallery-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.25s;
+    .gallery-item {
+      display: grid; grid-template-rows: 1fr auto; gap: 8px; cursor: pointer; min-height: 0;
     }
-
-    .gallery-card:hover {
-      transform: translateY(-3px);
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
+      border-radius: 2px; background: #dfe5d8;
     }
-
-    .gallery-img-box {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      background-color: #f1ede4;
-    }
-
-    .gallery-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-      display: block;
-    }
-
-    .gallery-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .gallery-text {
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--text-dark);
-      font-weight: 500;
-      background: #ffffff;
-      border-top: 1px solid var(--border-soft);
-      line-height: 1.45;
-    }
+    .gallery-item figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 
     /* Timeline */
-    .timeline {
-      position: relative;
-      margin: 25px 0;
-      padding-left: 28px;
-      border-left: 2px solid var(--golden-wheat);
+    .timeline { list-style: none; border-top: 1px solid var(--rule); }
+    .tl-step {
+      display: grid; grid-template-columns: 130px minmax(0, 1fr) 92px; gap: 24px;
+      align-items: start; padding: 22px 0; border-bottom: 1px solid var(--rule);
     }
-
-    .timeline-step {
-      position: relative;
-      margin-bottom: 26px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .timeline-step:last-child { margin-bottom: 0; }
-
-    .timeline-dot {
-      position: absolute;
-      left: -35px;
-      top: 8px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--golden-wheat);
-      border: 3px solid #ffffff;
-    }
-
+    .tl-when b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--field); }
+    .tl-when span { font-size: 13.5px; color: var(--muted); }
+    .tl-body h3 { font-size: 20px; margin-bottom: 4px; }
+    .tl-body p { font-size: 15px; color: var(--muted); max-width: 36em; }
     .timeline-thumb {
-      width: 82px;
-      height: 82px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1.5px solid var(--border-soft);
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      cursor: pointer;
-      background-color: #f1ede4;
+      width: 92px; height: 92px; object-fit: cover; border-radius: 2px;
+      cursor: pointer; background: #dfe5d8; display: block;
     }
 
-    .timeline-content {
-      flex: 1;
-    }
+    /* Map */
+    #field-map { height: 360px; width: 100%; border-radius: 2px; border: 1px solid var(--rule); }
+    .map-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
 
-    .timeline-season {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--soil-brown);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 2px;
-    }
-
-    .timeline-content h4 {
-      font-size: 16px;
-      color: var(--primary-green);
-      margin-bottom: 4px;
-    }
-
-    .timeline-content p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Impact Stats */
-    .impact-section {
-      background: var(--primary-green);
-      color: #ffffff;
-      padding: 38px 20px;
-      border-radius: 8px;
-      text-align: center;
-      margin: 35px 0;
-    }
-
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .impact-item h3 {
-      font-size: 34px;
-      font-weight: 700;
-      color: var(--golden-wheat);
-      margin-bottom: 3px;
-    }
-
-    .impact-item p {
-      font-size: 13px;
-      color: #e4ebe6;
-    }
-
-    /* Academic Cards */
-    .academic-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 22px;
-      margin-bottom: 25px;
-      overflow-x: auto;
-    }
-
-    .score-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 540px;
-    }
-
+    /* Credentials */
+    .table-scroll { overflow-x: auto; }
+    .score-table { width: 100%; border-collapse: collapse; min-width: 560px; }
     .score-table th, .score-table td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 14px;
+      padding: 14px 14px 14px 0; text-align: left; vertical-align: top;
+      border-bottom: 1px solid var(--rule); font-size: 15px;
     }
-
-    .score-table th {
-      background: #fbf9f4;
-      color: var(--primary-green);
-      font-weight: 600;
+    .score-table th { color: var(--muted); font-weight: 500; font-size: 14px; border-bottom: 2px solid var(--field); }
+    .score-table td:first-child { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .cert-link, .score-table td a {
+      color: var(--field); font-weight: 600;
+      text-decoration: underline; text-decoration-color: var(--straw); text-underline-offset: 4px;
     }
+    .cert-link:hover, .score-table td a:hover { text-decoration-color: var(--field); }
+    .folder-link { margin-top: 20px; font-size: 15px; }
 
-    .cert-link {
-      color: var(--primary-green);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px dotted var(--primary-green);
+    /* Leadership */
+    .lead-list { list-style: none; border-top: 1px solid var(--rule); }
+    .lead-row {
+      display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 16px;
+      align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule);
     }
-
-    .cert-link:hover {
-      color: var(--golden-wheat);
-    }
-
-    /* Leadership Layout */
-    .leadership-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .leadership-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--card-bg);
-      padding: 12px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-    }
-
     .lead-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: contain;
-      border: 1px solid var(--border-soft);
-      background: #ffffff;
-      padding: 2px;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; object-fit: contain;
+      background: #fff; border: 1px solid var(--rule); padding: 2px;
     }
-
-    .lead-info h4 {
-      font-size: 14px;
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    .lead-info .lead-role {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--primary-green);
-    }
-
-    .lead-info .lead-date {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .more-leadership {
-      display: none;
-    }
-
+    .lead-row h3 { font-family: var(--sans); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+    .lead-row .lead-role { font-size: 14px; color: var(--muted); }
+    .lead-row .lead-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .more-leadership { display: none; }
     .toggle-lead-btn {
-      margin-top: 16px;
-      background: none;
-      border: 1px solid var(--primary-green);
-      color: var(--primary-green);
-      padding: 8px 18px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      margin-top: 18px; background: none; border: 1px solid var(--field); color: var(--field);
+      padding: 9px 18px; border-radius: 2px; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: background 0.2s ease, color 0.2s ease;
     }
+    .toggle-lead-btn:hover { background: var(--field); color: #fff; }
 
-    .toggle-lead-btn:hover {
-      background: var(--primary-green);
-      color: #ffffff;
-    }
-
-    /* Map Box */
-    #field-map {
-      height: 380px;
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-      margin-top: 15px;
-    }
-
-    /* Lightbox Modal */
-    .lightbox-modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 18, 0.92);
-      backdrop-filter: blur(5px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox-content {
-      max-width: 900px;
-      max-height: 85vh;
-      text-align: center;
-      position: relative;
-    }
-
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 6px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      border: 2px solid rgba(255,255,255,0.1);
-    }
-
-    .lightbox-caption {
-      color: #f7faf8;
-      font-size: 14px;
-      margin-top: 12px;
-      font-weight: 500;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: -35px;
-      right: 0;
-      color: #ffffff;
-      font-size: 28px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    /* Toast */
-    .toast {
-      visibility: hidden;
-      min-width: 240px;
-      background-color: var(--deep-forest);
-      color: #ffffff;
-      text-align: center;
-      border-radius: 6px;
-      padding: 12px 16px;
-      position: fixed;
-      z-index: 3000;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 13.5px;
-      border: 1px solid var(--golden-wheat);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    }
-
-    .toast.show {
-      visibility: visible;
-      animation: fadeToast 2.5s forwards;
-    }
-
-    @keyframes fadeToast {
-      0% { opacity: 0; bottom: 20px; }
-      15% { opacity: 1; bottom: 30px; }
-      85% { opacity: 1; bottom: 30px; }
-      100% { opacity: 0; bottom: 20px; }
-    }
-
-    .back-to-top {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background-color: var(--primary-green);
-      color: #ffffff;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      border: 1.5px solid var(--golden-wheat);
-      z-index: 999;
-      font-size: 18px;
-      opacity: 0;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    .back-to-top.show {
-      opacity: 1;
-    }
-
-    footer {
-      background: var(--deep-forest);
-      color: #f6f1e7;
-      padding: 50px 20px 30px;
-      text-align: center;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin: 18px 0;
-      flex-wrap: wrap;
-    }
-
+    /* Footer */
+    footer { background: var(--field); color: #EEF0E9; padding: 64px 0 36px; }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+    footer h2 { font-size: 32px; margin-bottom: 14px; color: #fff; }
+    footer address { font-style: normal; font-size: 15px; color: #cfdacf; max-width: 26em; }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .footer-links a, .footer-links button {
-      color: var(--golden-wheat);
-      text-decoration: none;
-      font-size: 13.5px;
-      border-bottom: 1px dotted var(--golden-wheat);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
+      background: none; border: none; cursor: pointer; font-family: inherit; text-align: left;
+      color: #fff; font-size: 16px; padding: 0;
+      text-decoration: underline; text-decoration-color: var(--straw);
+      text-decoration-thickness: 2px; text-underline-offset: 5px;
+    }
+    .footer-links a:hover, .footer-links button:hover { text-decoration-color: #fff; }
+    .ref-note { font-size: 14.5px; color: #cfdacf; margin-top: 18px; }
+    .copyright { border-top: 1px solid rgba(255,255,255,0.18); margin-top: 44px; padding-top: 18px; font-size: 13px; color: #b3c3b6; }
+
+    /* Lightbox */
+    .lightbox-modal {
+      display: none; position: fixed; z-index: 2000; inset: 0;
+      background: rgba(12, 20, 15, 0.93); align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox-content { max-width: 920px; max-height: 88vh; text-align: center; position: relative; }
+    .lightbox-img { max-width: 100%; max-height: 76vh; border-radius: 2px; }
+    .lightbox-caption { color: #f2f5f0; font-size: 14.5px; margin-top: 12px; }
+    .lightbox-close {
+      position: absolute; top: -40px; right: 0; background: none; border: none;
+      color: #fff; font-size: 32px; cursor: pointer; line-height: 1;
     }
 
-    .ref-note {
-      font-size: 13.5px;
-      color: #d1ded6;
-      margin-top: 12px;
-      font-style: italic;
+    /* Toast + back to top */
+    .toast {
+      visibility: hidden; min-width: 240px; background: var(--ink); color: #fff;
+      text-align: center; border-radius: 2px; padding: 12px 16px; position: fixed; z-index: 3000;
+      bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 14px;
+      border-bottom: 3px solid var(--straw);
+    }
+    .toast.show { visibility: visible; animation: fadeToast 2.5s forwards; }
+    @keyframes fadeToast {
+      0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; }
+    }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px; width: 42px; height: 42px;
+      background: var(--field); color: #fff; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 18px; z-index: 999;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; text-align: center; }
-      .about-avatar { margin: 0 auto; }
-      .hero { height: auto; min-height: 400px; padding: 60px 16px; }
-      .research-grid, .gallery-grid, .leadership-grid { grid-template-columns: 1fr; }
-      .impact-grid { grid-template-columns: repeat(2, 1fr); }
-      
+    @media (max-width: 960px) {
       .mobile-menu-btn { display: block; }
-      nav.top-nav ul.nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #fbf8f2;
-        flex-direction: column;
-        padding: 16px 24px;
-        border-bottom: 1px solid var(--border-soft);
-        gap: 12px;
+      ul.nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--paper); flex-direction: column; padding: 16px 28px 20px;
+        border-bottom: 1px solid var(--rule); gap: 14px;
       }
-      nav.top-nav ul.nav-links.active {
-        display: flex;
-      }
+      ul.nav-links.active { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .sec { grid-template-columns: 1fr; gap: 20px; padding: 56px 0; }
+      .sec-head p { max-width: 36em; }
+    }
+
+    @media (max-width: 700px) {
+      .wrap, .nav-inner { padding-left: 20px; padding-right: 20px; }
+      .hero { padding: 44px 0 40px; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .glance { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+      .tl-step { grid-template-columns: 1fr 78px; gap: 6px 16px; }
+      .tl-when { grid-column: 1 / -1; }
+      .tl-body { grid-column: 1; grid-row: 2; }
+      .timeline-thumb { width: 78px; height: 78px; grid-column: 2; grid-row: 2; }
+      .lead-row { grid-template-columns: 38px 1fr; }
+      .lead-row .lead-date { grid-column: 2; text-align: left; }
+      .skills div { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .plots-grid { grid-template-columns: 44px repeat(4, 1fr); gap: 4px; }
+      .plot-cell b { font-size: 21px; }
+      .plots-legend, .plots figcaption { margin-left: 48px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="top-nav">
-    <a href="#" class="nav-brand serif-font">MD. AKIB RUBAYIET TAHMID</a>
-    <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle Navigation">☰</button>
-    <div class="nav-menu-wrapper">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="https://akibrtahmid.github.io/" class="nav-brand">Akib Rubayiet Tahmid</a>
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" onclick="closeMenu()">About</a></li>
-        <li><a href="#research" onclick="closeMenu()">Research</a></li>
-        <li><a href="#results" onclick="closeMenu()">Results</a></li>
-        <li><a href="#fieldwork" onclick="closeMenu()">Fieldwork</a></li>
-        <li><a href="#credentials" onclick="closeMenu()">Credentials</a></li>
-        <li><a href="#leadership" onclick="closeMenu()">Leadership</a></li>
-        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#fieldwork">Fieldwork</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <header class="hero">
-    <div class="hero-content">
-      <div class="hero-pretitle">Agronomic Field Research • Wheat Stress Physiology</div>
-      <h1>MD. AKIB RUBAYIET TAHMID</h1>
-      <p class="hero-tagline">
-        B.Sc. (Hons) Candidate in Agriculture • Actively seeking MS / Graduate Research Assistantship opportunities (Expected Graduation: March 2027)
-      </p>
-      <div class="hero-buttons">
-        <a href="https://drive.google.com/open?id=1MXVELChBu2d02aOgDceQfdStmS7F8fSA" target="_blank" rel="noopener noreferrer" class="btn-gold">
-          Download Curriculum Vitae (PDF)
-        </a>
-        <a href="#results" class="btn-outline">View Experimental Findings</a>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>MD. AKIB RUBAYIET TAHMID</h1>
+          <p class="hero-lede">I study how wheat holds its yield as soil salinity rises, in the coastal fields of Noakhali, Bangladesh.</p>
+          <p class="hero-status">Final-year B.Sc. (Hons) student in Agriculture at NSTU, graduating March 2027. I am looking for an MS or Graduate Research Assistant position starting Fall 2027.</p>
+          <div class="hero-actions">
+            <a href="https://drive.google.com/open?id=1MXVELChBu2d02aOgDceQfdStmS7F8fSA" target="_blank" rel="noopener noreferrer" class="btn-primary">Download CV (PDF)</a>
+            <a href="#results" class="btn-text">View experimental findings</a>
+          </div>
+        </div>
+
+        <figure class="plots">
+          <div class="plots-grid" role="img"
+               aria-label="Schematic of the randomized complete block layout: three blocks, each holding the four salinity regimes of 0, 4, 8 and 12 dS per metre in a different random order.">
+            <span class="plots-block" aria-hidden="true">Block I</span>
+            <div class="plot-cell p8" aria-hidden="true"><b>8</b><small>dS/m</small></div>
+            <div class="plot-cell p0" aria-hidden="true"><b>0</b><small>dS/m</small></div>
+            <div class="plot-cell p12" aria-hidden="true"><b>12</b><small>dS/m</small></div>
+            <div class="plot-cell p4" aria-hidden="true"><b>4</b><small>dS/m</small></div>
+
+            <span class="plots-block" aria-hidden="true">Block II</span>
+            <div class="plot-cell p4" aria-hidden="true"><b>4</b><small>dS/m</small></div>
+            <div class="plot-cell p12" aria-hidden="true"><b>12</b><small>dS/m</small></div>
+            <div class="plot-cell p0" aria-hidden="true"><b>0</b><small>dS/m</small></div>
+            <div class="plot-cell p8" aria-hidden="true"><b>8</b><small>dS/m</small></div>
+
+            <span class="plots-block" aria-hidden="true">Block III</span>
+            <div class="plot-cell p12" aria-hidden="true"><b>12</b><small>dS/m</small></div>
+            <div class="plot-cell p0" aria-hidden="true"><b>0</b><small>dS/m</small></div>
+            <div class="plot-cell p4" aria-hidden="true"><b>4</b><small>dS/m</small></div>
+            <div class="plot-cell p8" aria-hidden="true"><b>8</b><small>dS/m</small></div>
+          </div>
+
+          <div class="plots-legend">
+            <div class="legend-item"><i style="background: var(--s0);"></i><strong>0 dS/m</strong><br><span>4.42 t/ha</span></div>
+            <div class="legend-item"><i style="background: var(--s4);"></i><strong>4 dS/m</strong><br><span>3.86 t/ha</span></div>
+            <div class="legend-item"><i style="background: var(--s8);"></i><strong>8 dS/m</strong><br><span>2.94 t/ha</span></div>
+            <div class="legend-item"><i style="background: var(--s12);"></i><strong>12 dS/m</strong><br><span>1.82 t/ha</span></div>
+          </div>
+          <figcaption>Randomized complete block layout: four salinity regimes in three blocks. Schematic, not to scale. Yields are 2025–26 trial means.</figcaption>
+        </figure>
       </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>Degree</dt><dd>B.Sc. (Hons) Agriculture, NSTU</dd></div>
+        <div class="fact"><dt>Graduating</dt><dd>March 2027</dd></div>
+        <div class="fact"><dt>Thesis</dt><dd>Wheat (BARI Gom 30) yield stability under coastal salinity (in progress)</dd></div>
+        <div class="fact"><dt>Seeking</dt><dd>MS or Graduate RA, Fall 2027</dd></div>
+      </dl>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main">
+    <div class="wrap">
 
-    <!-- About Section -->
-    <section id="about" style="margin-bottom: 55px;">
-      <div class="about-grid">
-        <div style="text-align:center;">
-          <img src="https://lh3.googleusercontent.com/a/ACg8ocLD_n1TfP1atbapgeCzOzqnqlWc-tvGIJkvND6DmyNnfkFWx3H2=s432-c-no" 
-               alt="Akib Rubayiet Tahmid" class="about-avatar">
-          <div style="margin-top: 10px;">
-            <span style="font-size: 12.5px; color: var(--soil-brown); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-              Agronomist & Researcher
-            </span>
-          </div>
+      <!-- About -->
+      <section id="about" class="sec">
+        <div class="sec-head">
+          <h2>Academic profile</h2>
+          <img src="https://lh3.googleusercontent.com/a/ACg8ocLD_n1TfP1atbapgeCzOzqnqlWc-tvGIJkvND6DmyNnfkFWx3H2=s432-c-no"
+               onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%231E4A32%22/%3E%3Ctext x=%22100%22 y=%22122%22 font-size=%2276%22 text-anchor=%22middle%22 fill=%22%23EEF0E9%22 font-family=%22Georgia,serif%22%3EAT%3C/text%3E%3C/svg%3E';"
+               alt="Portrait of Akib Rubayiet Tahmid" class="about-photo" width="150" height="150">
         </div>
         <div class="about-text">
-          <h2 class="section-title">Academic Profile</h2>
           <p>
-            I am a final-year undergraduate researcher in the Department of Agriculture at Noakhali Science and Technology University (NSTU), graduating in March 2027. My work investigates wheat (<em>Triticum aestivum</em>) adaptation, canopy dynamics, and physiological responses under soil salinity stress in coastal Bangladesh.
+            I am a final-year undergraduate researcher in the Department of Agriculture at Noakhali Science and Technology University (NSTU), graduating in March 2027. My work investigates wheat (<em>Triticum aestivum</em> L., cv. BARI Gom 30) adaptation, canopy dynamics, and physiological responses under soil salinity stress in coastal Bangladesh.
           </p>
           <p>
-            With formal training in randomized block field designs (RCBD), quantitative statistical modeling, and GIS mapping, I am actively seeking MS / Graduate Research Assistant positions in crop stress physiology, sustainable cereal production, and climate-resilient farming systems.
+            With formal training in randomized block field designs (RCBD), quantitative statistical modeling, and GIS mapping, I am seeking MS / Graduate Research Assistant positions for the Fall 2027 intake in crop stress physiology, sustainable cereal production, and climate-resilient farming systems.
+          </p>
+          <p>
+            <strong>Research interests:</strong> salinity tolerance in cereals, canopy phenotyping, yield stability under abiotic stress.
           </p>
 
-          <div class="skills-row">
-            <span class="skill-badge">R (Data Analysis)</span>
-            <span class="skill-badge">IBM SPSS Statistics</span>
-            <span class="skill-badge">Field Experimental Design (RCBD)</span>
-            <span class="skill-badge">Canopy Phenotyping</span>
-            <span class="skill-badge">QGIS (Spatial Agronomy)</span>
-          </div>
+          <dl class="skills">
+            <div><dt>Statistics</dt><dd>R, IBM SPSS Statistics</dd></div>
+            <div><dt>Field design</dt><dd>Randomized complete block (RCBD) experiments</dd></div>
+            <div><dt>Phenotyping</dt><dd>Canopy and morpho-physiological traits</dd></div>
+            <div><dt>Spatial</dt><dd>QGIS for spatial agronomy</dd></div>
+          </dl>
 
-          <div class="supervisor-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
-              <h5 style="margin: 0; font-size: 15px; color: var(--primary-green);">Ongoing Undergraduate Thesis</h5>
-              <span style="font-size: 11.5px; background: #e8f0eb; color: var(--primary-green); padding: 3px 8px; border-radius: 4px; font-weight: 600; border: 1px solid #c4ded0;">
-                In Progress • Defense Expected: Early 2027
-              </span>
-            </div>
+          <div class="thesis">
+            <p class="thesis-status">Ongoing undergraduate thesis. In progress, defense expected early 2027.</p>
+            <h3>"Evaluation of Morpho-Physiological Traits and Yield Stability in Wheat (<em>Triticum aestivum</em> L., cv. BARI Gom 30) Under Variable Coastal Salinity Gradients."</h3>
             <p>
-              <strong>"Evaluation of Morpho-Physiological Traits and Yield Stability in Wheat (<em>Triticum aestivum</em>) Under Variable Coastal Salinity Gradients."</strong>
+              <strong>Supervisor:</strong> <a href="https://nstu.edu.bd/departments/AGRI/teacher/profile/70" target="_blank" rel="noopener noreferrer">Dr. Kawsar Hossain</a>, Assistant Professor, Department of Agriculture, NSTU.
             </p>
-            <p style="margin-top: 4px;">
-              <strong>Supervisor:</strong> <a href="https://nstu.edu.bd/departments/AGRI/teacher/profile/70" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--primary-green);">Dr. Kawsar Hossain</a>, Assistant Professor, Department of Agriculture, NSTU.
-            </p>
-            <button class="abstract-toggle-btn" onclick="toggleAbstract()">+ Read Research Abstract</button>
+            <p><strong>Field data:</strong> 2025–26 rabi season yield trial.</p>
+            <button class="abstract-toggle-btn" id="abstractBtn" aria-expanded="false" aria-controls="thesisAbstract">+ Read research abstract</button>
             <div class="abstract-content" id="thesisAbstract">
-              Soil salinity in coastal Bangladesh poses severe challenges to rabi cereal production. This field investigation utilizes a Randomized Complete Block Design (RCBD) across multiple salinity regimes (0, 4, 8, 12 dS/m) to quantify vegetative endurance, tiller survival, flag leaf photosynthesis duration, and harvest index in <em>Triticum aestivum</em> genotypes. The objective is to identify physiological indicators associated with sustained grain filling and osmotic tolerance.
+              Soil salinity in coastal Bangladesh poses severe challenges to rabi cereal production. This field investigation utilizes a Randomized Complete Block Design (RCBD) across multiple salinity regimes (0, 4, 8, 12 dS/m) to quantify vegetative endurance, tiller survival, flag leaf photosynthesis duration, and harvest index in <em>Triticum aestivum</em> L. (cv. BARI Gom 30). The objective is to identify physiological indicators associated with sustained grain filling and osmotic tolerance.
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3 Distinct Research Focus Cards -->
-    <section id="research" style="margin-bottom: 55px;">
-      <h2 class="section-title">Wheat Research Focus</h2>
-      <p class="section-subtitle">Core experimental components evaluating <em>Triticum aestivum</em> under saline field gradients.</p>
+      <!-- Research focus -->
+      <section id="research" class="sec">
+        <div class="sec-head">
+          <h2>Wheat research focus</h2>
+          <p>Core experimental components evaluating <em>Triticum aestivum</em> L. (cv. BARI Gom 30) under saline field gradients.</p>
+        </div>
+        <div>
+          <div class="focus-grid">
+            <article class="focus" role="button" tabindex="0" data-lightbox
+                     data-full="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w1600"
+                     data-caption="Plot Architecture & RCBD Layout">
+              <img src="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w800"
+                   onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I=s800';"
+                   alt="Wheat plot bed layout in the RCBD field trial" loading="lazy">
+              <h3>Plot architecture and RCBD setup</h3>
+              <p>Randomized Complete Block Design (RCBD) field layouts to evaluate emergence uniformity and seedling survival under controlled saline regimes.</p>
+            </article>
 
-      <div class="research-grid">
-        <!-- Card 1 -->
-        <div class="research-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w1600', 'Plot Architecture & RCBD Layout')">
-          <img src="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w800" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I=s800';" 
-               alt="Plot Bed Layout">
-          <div class="research-card-content">
-            <h4>Plot Architecture & RCBD Setup</h4>
-            <p>Randomized Complete Block Design (RCBD) field layouts to evaluate emergence uniformity and seedling survival under controlled saline regimes.</p>
+            <article class="focus" role="button" tabindex="0" data-lightbox
+                     data-full="https://drive.google.com/thumbnail?id=154NBTHnih9a5YwRCdDInK6FOEF1ll1qs&sz=w1600"
+                     data-caption="Salinity Irrigation Regimes">
+              <img src="https://drive.google.com/thumbnail?id=154NBTHnih9a5YwRCdDInK6FOEF1ll1qs&sz=w800"
+                   onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/154NBTHnih9a5YwRCdDInK6FOEF1ll1qs=s800';"
+                   alt="Salinity irrigation treatments in the wheat trial" loading="lazy">
+              <h3>Salinity irrigation and in-field trials</h3>
+              <p>Executing scheduled irrigation treatments, monitoring electrical conductivity (EC), and tracking vegetative vigor during stress exposure.</p>
+            </article>
+
+            <article class="focus" role="button" tabindex="0" data-lightbox
+                     data-full="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w1600"
+                     data-caption="Canopy & Morphological Screening">
+              <img src="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w800"
+                   onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q=s800';"
+                   alt="Green wheat canopy growth across treatment blocks" loading="lazy">
+              <h3>Canopy and morphological traits</h3>
+              <p>Systematic measurement of plant height, flag leaf dimensions, productive tillers per hill, and green canopy persistence across treatment blocks.</p>
+            </article>
+          </div>
+
+          <div class="glance">
+            <div><b>1,200+</b><span>Plants and rows scored</span></div>
+            <div><b>15+</b><span>Physiological traits scored</span></div>
+            <div><b>4</b><span>Salinity regimes tested</span></div>
+            <div><b>1</b><span>Coastal trial station</span></div>
           </div>
         </div>
+      </section>
 
-        <!-- Card 2 -->
-        <div class="research-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=154NBTHnih9a5YwRCdDInK6FOEF1ll1qs&sz=w1600', 'Salinity Irrigation Regimes')">
-          <img src="https://drive.google.com/thumbnail?id=154NBTHnih9a5YwRCdDInK6FOEF1ll1qs&sz=w800" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/154NBTHnih9a5YwRCdDInK6FOEF1ll1qs=s800';" 
-               alt="Salinity Irrigation Trials">
-          <div class="research-card-content">
-            <h4>Salinity Irrigation & In-Field Trials</h4>
-            <p>Executing scheduled irrigation treatments, monitoring electrical conductivity (EC), and tracking vegetative vigor during stress exposure.</p>
+      <!-- Results -->
+      <section id="results" class="sec">
+        <div class="sec-head">
+          <h2>Results and trait data</h2>
+          <p>Preliminary field observations from the 2025–26 rabi season yield trial, under variable soil salinity (EC). Analysis is ongoing as part of my thesis.</p>
+        </div>
+        <div>
+          <p class="results-status">2025–26 rabi season trial. Preliminary.</p>
+          <div class="chart-container">
+            <canvas id="salinityChart" role="img"
+                    aria-label="Combo chart. Grain yield falls from 4.42 t/ha at 0 dS/m to 3.86 at 4, 2.94 at 8 and 1.82 at 12 dS/m. 1000-grain weight falls from 44.8 g to 41.2, 35.6 and 28.4 g over the same salinity levels."></canvas>
           </div>
-        </div>
+          <p class="chart-caption">
+            Figure 1. Mean grain yield (bars, t/ha) and 1000-grain weight (line, g) across salinity regimes in the 2025–26 rabi trial (cv. BARI Gom 30; RCBD, n = 3 replications; significant at <em>p</em> &lt; 0.05).
+          </p>
 
-        <!-- Card 3 -->
-        <div class="research-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w1600', 'Canopy & Morphological Screening')">
-          <img src="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w800" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q=s800';" 
-               alt="Canopy Growth">
-          <div class="research-card-content">
-            <h4>Canopy & Morphological Traits</h4>
-            <p>Systematic measurement of plant height, flag leaf dimensions, productive tillers per hill, and green canopy persistence across treatment blocks.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <details class="data-details">
+            <summary>View data table</summary>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Salinity (dS/m)</th>
+                  <th>Grain yield (t/ha)</th>
+                  <th>Yield change vs control</th>
+                  <th>1000-grain weight (g)</th>
+                  <th>TGW change vs control</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0 (control)</td><td>4.42</td><td>–</td><td>44.8</td><td>–</td></tr>
+                <tr><td>4</td><td>3.86</td><td>−12.7%</td><td>41.2</td><td>−8.0%</td></tr>
+                <tr><td>8</td><td>2.94</td><td>−33.5%</td><td>35.6</td><td>−20.5%</td></tr>
+                <tr><td>12</td><td>1.82</td><td>−58.8%</td><td>28.4</td><td>−36.6%</td></tr>
+              </tbody>
+            </table>
+          </details>
 
-    <!-- Upgraded Results Section with Analytical Inferences -->
-    <section id="results" style="margin-bottom: 55px;">
-      <h2 class="section-title">Experimental Results & Trait Data</h2>
-      <p class="section-subtitle">Preliminary field observations evaluating <em>Triticum aestivum</em> yield components under variable soil salinity (EC) gradients.</p>
+          <p class="finding">Grain yield fell 58.8% from the control to 12 dS/m, and the losses grew at each step.</p>
 
-      <div class="results-card">
-        <div class="chart-container">
-          <canvas id="salinityChart"></canvas>
-        </div>
-        <p style="font-size: 13px; color: var(--text-muted); margin-top: 14px; text-align: center; font-style: italic;">
-          Figure 1: Preliminary trial findings — Mean grain yield (t/ha) and 1000-grain weight (g) across experimental salinity regimes (RCBD, n = 3 replications; significant at <em>p</em> &lt; 0.05).
-        </p>
-
-        <div class="results-analysis-box">
-          <h4>Key Agronomic Observations & Quantitative Inferences:</h4>
-          <ul>
+          <ul class="observations">
             <li>
-              <strong>Yield Tolerance Threshold:</strong> A critical inflection was observed at <strong>8 dS/m</strong>, beyond which grain yield declined sharply from 3.86 t/ha (at 4 dS/m) to 1.82 t/ha (at 12 dS/m)—representing an overall <strong>58.8% yield reduction</strong> relative to non-saline control.
+              <strong>Progressive yield loss.</strong> Yield declined at every salinity step, from 4.42 t/ha (control) to 1.82 t/ha at 12 dS/m. The steepest step-wise decline (<strong>38.1%</strong>) came between 8 and 12 dS/m.
             </li>
             <li>
-              <strong>Osmotic Impairment on Grain Filling:</strong> 1000-grain weight exhibited a consistent inverse relationship with rising soil EC (declining by 36.6% under 12 dS/m), indicating that sink strength and post-anthesis assimilate translocation were significantly compromised under osmotic stress.
+              <strong>Osmotic impairment of grain filling.</strong> 1000-grain weight showed a consistent inverse relationship with rising soil EC (down 36.6% at 12 dS/m), indicating that sink strength and post-anthesis assimilate translocation were compromised under osmotic stress.
             </li>
             <li>
-              <strong>Trait Covariance:</strong> Correlation modeling indicated a strong positive association (<em>r</em> = 0.91) between green flag leaf duration and spikelet fertility across all experimental replicates.
+              <strong>Trait covariance.</strong> Correlation analysis indicated a strong positive association (<em>r</em> = 0.91) between green flag leaf duration and spikelet fertility across experimental replicates.
             </li>
           </ul>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Fieldwork Gallery -->
-    <section id="fieldwork" style="margin-bottom: 55px;">
-      <h2 class="section-title">Wheat Field Trial Documentation</h2>
-      <p class="section-subtitle">Click on any photo to inspect high-resolution plot views and agronomic parameters.</p>
-
-      <div class="gallery-grid">
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1sFRLdw-hHURAqV31viLwVlaQEvibvpmm&sz=w1600', 'Diurnal Scouting & Field Microclimate Observation')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1sFRLdw-hHURAqV31viLwVlaQEvibvpmm&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1sFRLdw-hHURAqV31viLwVlaQEvibvpmm=s800';" 
-                 alt="Diurnal Scouting">
-          </div>
-          <div class="gallery-text">Diurnal Scouting & Field Microclimate Observation</div>
+      <!-- Fieldwork -->
+      <section id="fieldwork" class="sec">
+        <div class="sec-head">
+          <h2>Field trial documentation</h2>
+          <p>Select any photo to view it larger.</p>
         </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1sFRLdw-hHURAqV31viLwVlaQEvibvpmm&sz=w1600"
+                  data-caption="Diurnal Scouting & Field Microclimate Observation">
+            <img src="https://drive.google.com/thumbnail?id=1sFRLdw-hHURAqV31viLwVlaQEvibvpmm&sz=w1200"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1sFRLdw-hHURAqV31viLwVlaQEvibvpmm=s1200';"
+                 alt="Diurnal scouting in the wheat field" loading="lazy">
+            <figcaption>Diurnal scouting and field microclimate observation</figcaption>
+          </figure>
 
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf&sz=w1600', 'Young Green Wheat Seedlings in Trial Rows')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf=s800';" 
-                 alt="Green Seedling Rows">
-          </div>
-          <div class="gallery-text">Seedling Emergence & Vegetative Stand Uniformity</div>
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf&sz=w1600"
+                  data-caption="Seedling Emergence & Vegetative Stand Uniformity">
+            <img src="https://drive.google.com/thumbnail?id=1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf&sz=w800"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-yXwKmvoatyLE9zmAmNKsjkUelTYURvf=s800';"
+                 alt="Young green wheat seedlings in trial rows" loading="lazy">
+            <figcaption>Seedling emergence and stand uniformity</figcaption>
+          </figure>
+
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5&sz=w1600"
+                  data-caption="Canopy Formation & Field Horizon Monitoring">
+            <img src="https://drive.google.com/thumbnail?id=1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5&sz=w800"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5=s800';"
+                 alt="Wheat canopy formation across the field" loading="lazy">
+            <figcaption>Canopy formation and field horizon monitoring</figcaption>
+          </figure>
+
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w1600"
+                  data-caption="Furrow Inspection & Root Zone Monitoring">
+            <img src="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w800"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu=s800';"
+                 alt="Wheat seedlings in furrows during inspection" loading="lazy">
+            <figcaption>Furrow inspection and root zone monitoring</figcaption>
+          </figure>
+
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo&sz=w1600"
+                  data-caption="Replicated RCBD Plot Demarcation & Soil Amendments">
+            <img src="https://drive.google.com/thumbnail?id=1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo&sz=w800"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo=s800';"
+                 alt="Replicated RCBD plot demarcation" loading="lazy">
+            <figcaption>Replicated RCBD plot demarcation and soil amendments</figcaption>
+          </figure>
+
+          <figure class="gallery-item" role="button" tabindex="0" data-lightbox
+                  data-full="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w1600"
+                  data-caption="In-Field Phenotyping & Agronomic Evaluation">
+            <img src="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w800"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b=s800';"
+                 alt="Akib performing in-field phenotyping" loading="lazy">
+            <figcaption>In-field phenotyping and agronomic evaluation</figcaption>
+          </figure>
         </div>
+      </section>
 
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5&sz=w1600', 'Canopy Formation & Field Horizon Monitoring')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1qjsy-6EGkcTorVPTVujo4LToYbz0F8s5=s800';" 
-                 alt="Canopy Field">
-          </div>
-          <div class="gallery-text">Canopy Formation & Field Horizon Monitoring</div>
+      <!-- Timeline -->
+      <section id="timeline" class="sec">
+        <div class="sec-head">
+          <h2>Wheat phenological staging</h2>
+          <p>Progression of the 2025–26 experimental crop, from seedbed setup to harvest evaluation.</p>
         </div>
-
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w1600', 'Furrow Inspection & Root Zone Monitoring')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu=s800';" 
-                 alt="Seedlings in Furrows">
-          </div>
-          <div class="gallery-text">Furrow Inspection & Root Zone Monitoring</div>
-        </div>
-
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo&sz=w1600', 'Replicated RCBD Plot Demarcation & Soil Amendments')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1b0Qo1bDI597uzoqTTTw6mhVY1w-wI5lo=s800';" 
-                 alt="RCBD Plot Layout">
-          </div>
-          <div class="gallery-text">Replicated RCBD Plot Demarcation & Soil Amendments</div>
-        </div>
-
-        <div class="gallery-card" onclick="openLightbox('https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w1600', 'In-Field Phenotyping & Agronomic Evaluation')">
-          <div class="gallery-img-box">
-            <img src="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w800" 
-                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b=s800';" 
-                 alt="Akib in Field">
-          </div>
-          <div class="gallery-text">In-Field Phenotyping & Agronomic Evaluation</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Phenological Lifecycle Timeline -->
-    <section style="margin-bottom: 55px;">
-      <h2 class="section-title">Wheat Phenological Staging</h2>
-      <p class="section-subtitle">Chronological progression of the experimental crop from seedbed setup to in-field harvest evaluation.</p>
-
-      <div class="timeline">
-        <div class="timeline-step">
-          <div class="timeline-dot"></div>
-          <img src="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w400" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I=s400';" 
-               alt="Wheat Seedbed Preparation" class="timeline-thumb" onclick="openLightbox(this.src, 'Stage 1: Seedbed Preparation')">
-          <div class="timeline-content">
-            <span class="timeline-season">November • Rabi Sowing</span>
-            <h4>01. Sowing & Seedling Emergence</h4>
-            <p>Seeding in randomized blocks (RCBD); in-field scouting and recording germination velocity and coleoptile emergence under baseline salinity.</p>
-          </div>
-        </div>
-
-        <div class="timeline-step">
-          <div class="timeline-dot"></div>
-          <img src="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w400" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu=s400';" 
-               alt="Emerged Green Wheat Seedlings" class="timeline-thumb" onclick="openLightbox(this.src, 'Stage 2: Tillering Stage')">
-          <div class="timeline-content">
-            <span class="timeline-season">December • Vegetative Vigor</span>
-            <h4>02. Crown Root Initiation & Tillering</h4>
-            <p>Scoring productive tillers, crown root expansion, and primary leaf development across salinity treatment gradients.</p>
-          </div>
-        </div>
-
-        <div class="timeline-step">
-          <div class="timeline-dot"></div>
-          <img src="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w400" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q=s400';" 
-               alt="Green Wheat Rows Canopy" class="timeline-thumb" onclick="openLightbox(this.src, 'Stage 3: Heading & Canopy Growth')">
-          <div class="timeline-content">
-            <span class="timeline-season">January • Canopy Growth</span>
-            <h4>03. Stem Elongation & Anthesis</h4>
-            <p>Tracking boot stage, flag leaf area, spike emergence, and pollen fertility under abiotic stress intervals.</p>
-          </div>
-        </div>
-
-        <div class="timeline-step">
-          <div class="timeline-dot"></div>
-          <img src="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w400" 
-               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b=s400';" 
-               alt="Akib in Field Evaluation" class="timeline-thumb" onclick="openLightbox(this.src, 'Stage 4: Harvest & Physiological Maturity')">
-          <div class="timeline-content">
-            <span class="timeline-season">February – March • Harvest Evaluation</span>
-            <h4>04. Grain Filling & Physiological Maturity</h4>
-            <p>Harvesting, grain yield determination, 1000-grain weight analysis, and statistical variance modeling in R and SPSS.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research Impact Numbers -->
-    <section class="impact-section">
-      <div class="impact-grid">
-        <div class="impact-item">
-          <h3>1,200+</h3>
-          <p>Replicated Plots & Rows</p>
-        </div>
-        <div class="impact-item">
-          <h3>15+</h3>
-          <p>Physiological Traits Scored</p>
-        </div>
-        <div class="impact-item">
-          <h3>4</h3>
-          <p>Salinity Regimes Tested</p>
-        </div>
-        <div class="impact-item">
-          <h3>1</h3>
-          <p>Coastal Trial Station</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Field Map -->
-    <section id="map-section" style="margin-bottom: 55px;">
-      <h2 class="section-title">Research Trial Station</h2>
-      <p class="section-subtitle">Use the map controls (top-right) to toggle between Satellite Imagery and Street map.</p>
-      
-      <div id="field-map"></div>
-      <div style="font-size: 13px; color: var(--text-muted); margin-top: 8px; font-style: italic;">
-        📍 NSTU Agronomic Research Field, Department of Agriculture (22.7932° N, 91.1005° E).
-      </div>
-    </section>
-
-    <!-- Curated Academic Credentials & Certificates (Updated with New Credentials & Drive Folder) -->
-    <section id="credentials" style="margin-bottom: 55px;">
-      <h2 class="section-title">Academic Credentials & Certifications</h2>
-      <p class="section-subtitle">Formal degree status, accredited professional specializations, and verified technical competencies.</p>
-
-      <div class="academic-card">
-        <table class="score-table">
-          <thead>
-            <tr>
-              <th>Degree / Specialization</th>
-              <th>Institution / Issuing Authority</th>
-              <th>Status / Verification</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>B.Sc. (Hons) in Agriculture</strong></td>
-              <td><a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); text-decoration: none;">Noakhali Science and Technology University</a></td>
-              <td><strong>March 2027 (Expected)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Agriculture, Economics and Nature</strong></td>
-              <td><a href="https://www.futurelearn.com/certificates/jod6jt9" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); text-decoration: none;">The University of Western Australia (FutureLearn)</a></td>
-              <td><a href="https://drive.google.com/open?id=1T4DPHbXgHj5nEaiQ1v_DmbLvX7fzwDO4" target="_blank" rel="noopener noreferrer" class="cert-link">Grade: 91% (ID: jod6jt9)</a></td>
-            </tr>
-            <tr>
-              <td><strong>Higher Secondary Certificate (HSC)</strong></td>
-              <td><a href="https://ssnic.edu.bd/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-green); text-decoration: none;">Shahid Syed Nazrul Islam College, Mymensingh</a></td>
-              <td><a href="https://drive.google.com/open?id=1d2Q7tfL3RsPI7jQMgAuKFPu2Dy86nwGa" target="_blank" rel="noopener noreferrer" class="cert-link">GPA 5.00 / 5.00 (Science)</a></td>
-            </tr>
-            <tr>
-              <td><strong>Data Science Professional Certification</strong></td>
-              <td>UniAthena & Cambridge Int. Qualifications (UK)</td>
-              <td><a href="https://drive.google.com/open?id=1WWybJ9XzJKBBN9dI7jDz4WhZohg_GEcm" target="_blank" rel="noopener noreferrer" class="cert-link">Blockchain ID: 2214-1670-7107</a></td>
-            </tr>
-            <tr>
-              <td><strong>QGIS Masterclass (Geospatial Analysis)</strong></td>
-              <td>ResGeo Lab</td>
-              <td><a href="https://drive.google.com/open?id=10uwrgLf8-zf6DF9l_jP2baPPjRurZ3r3" target="_blank" rel="noopener noreferrer" class="cert-link">Verified Completion</a></td>
-            </tr>
-            <tr>
-              <td><strong>IBM SPSS Statistics Certification</strong></td>
-              <td>Mind Luster Certification Authority</td>
-              <td><a href="https://drive.google.com/open?id=1wonxmq69Iy94KkN6gGAxJsawKQ56tgF7" target="_blank" rel="noopener noreferrer" class="cert-link">Certified ID: f082aa96</a></td>
-            </tr>
-            <tr>
-              <td><strong>R Programming for Data Analytics</strong></td>
-              <td>Mind Luster Certification Authority</td>
-              <td><a href="https://drive.google.com/open?id=17Z6UbE-kUpgEWaq9wp4CTwBeY9yOAvLd" target="_blank" rel="noopener noreferrer" class="cert-link">Certified ID: 5b04632f</a></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- Direct Link to Complete Certificates Drive Folder -->
-        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-soft); text-align: center;">
-          <a href="https://drive.google.com/drive/folders/10bv86ow3JNaoyKT2ndKJ-ont7f_sp8EQ" target="_blank" rel="noopener noreferrer" class="cert-link" style="font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-            <span>📁 Access Complete Verified Certificates & Credentials Folder (Google Drive) →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership Section -->
-    <section id="leadership" style="margin-bottom: 55px;">
-      <h2 class="section-title">Leadership & Professional Service</h2>
-      <p class="section-subtitle">Key organizational leadership positions across academic bodies.</p>
-
-      <div class="leadership-grid">
-        <div class="leadership-item">
-          <img src="https://drive.google.com/thumbnail?id=1PvYw_UCYv_r0S42xHEAlhqj3hii-IONe&sz=w150" alt="Agri Club" class="lead-logo">
-          <div class="lead-info">
-            <h4>Agri Club, Dept. of Agriculture, NSTU</h4>
-            <div class="lead-role">President</div>
-            <div class="lead-date">Sep 2026 – Present</div>
-          </div>
-        </div>
-
-        <div class="leadership-item">
-          <img src="https://drive.google.com/thumbnail?id=1dJMDiVFATcx73bfJFoLnCbXuPFOSy3xz&sz=w150" alt="Environmental Club" class="lead-logo">
-          <div class="lead-info">
-            <h4>Environmental Club of Youth Network, NSTU</h4>
-            <div class="lead-role">General Secretary</div>
-            <div class="lead-date">Dec 2026 – Present</div>
-          </div>
-        </div>
-
-        <div class="leadership-item">
-          <img src="https://drive.google.com/thumbnail?id=1HMtjD4H79bxpUoFyaCDdzgjMYFTKPtVD&sz=w150" alt="Mental Health Society" class="lead-logo">
-          <div class="lead-info">
-            <h4>NSTU Mental Health Society</h4>
-            <div class="lead-role">Organizing Secretary</div>
-            <div class="lead-date">2024 – 2025</div>
-          </div>
-        </div>
-
-        <div class="leadership-item">
-          <img src="https://drive.google.com/thumbnail?id=1YY-DRkraFj05ryGiqKeUrSCeAdP5Bq6m&sz=w150" alt="SSNIC Science Club" class="lead-logo">
-          <div class="lead-info">
-            <h4>SSNIC Science Club</h4>
-            <div class="lead-role">Joint Convener</div>
-            <div class="lead-date">2019 – 2021</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="more-leadership" id="moreLead">
-        <div class="leadership-grid" style="margin-top: 14px;">
-          <div class="leadership-item">
-            <img src="https://drive.google.com/thumbnail?id=1dWd9TNXl35038tHLJ6r24JZnMtHshr4l&sz=w150" alt="GMSA NSTU" class="lead-logo">
-            <div class="lead-info">
-              <h4>Greater Mymensingh Students' Association - NSTU</h4>
-              <div class="lead-role">Office Secretary</div>
-              <div class="lead-date">Dec 2024 – Apr 2026</div>
+        <ol class="timeline">
+          <li class="tl-step">
+            <div class="tl-when"><b>Nov 2025</b><span>Rabi sowing</span></div>
+            <div class="tl-body">
+              <h3>01. Sowing and seedling emergence</h3>
+              <p>Seeding in randomized blocks (RCBD); in-field scouting and recording germination velocity and coleoptile emergence under baseline salinity.</p>
             </div>
-          </div>
-
-          <div class="leadership-item">
-            <img src="https://drive.google.com/thumbnail?id=1V7vOfYCy3buB12abOc0D0RKFjDt84Yws&sz=w150" alt="Shobdocutir" class="lead-logo">
-            <div class="lead-info">
-              <h4>Shobdocutir</h4>
-              <div class="lead-role">Editorial & Publication Secretary</div>
-              <div class="lead-date">Sep 2024 – Jun 2025</div>
+            <img src="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w400"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I=s400';"
+                 alt="Wheat seedbed preparation" class="timeline-thumb" role="button" tabindex="0" loading="lazy" data-lightbox
+                 data-full="https://drive.google.com/thumbnail?id=1m2NUWc3aAVIu50B-q_MrIt4FDIPG_K4I&sz=w1600"
+                 data-caption="Stage 1: Seedbed Preparation">
+          </li>
+          <li class="tl-step">
+            <div class="tl-when"><b>Dec 2025</b><span>Vegetative vigor</span></div>
+            <div class="tl-body">
+              <h3>02. Crown root initiation and tillering</h3>
+              <p>Scoring productive tillers, crown root expansion, and primary leaf development across salinity treatment gradients.</p>
             </div>
-          </div>
-
-          <div class="leadership-item">
-            <img src="https://drive.google.com/thumbnail?id=1mfoKE3IfX3RyROKMz5GZaz34v8PcKHPF&sz=w150" alt="NSTU Debating Society" class="lead-logo">
-            <div class="lead-info">
-              <h4>NSTU Debating Society</h4>
-              <div class="lead-role">Trainee Sub-Executive Member</div>
-              <div class="lead-date">Dec 2023 – Sep 2024</div>
+            <img src="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w400"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu=s400';"
+                 alt="Emerged green wheat seedlings" class="timeline-thumb" role="button" tabindex="0" loading="lazy" data-lightbox
+                 data-full="https://drive.google.com/thumbnail?id=1zucl0XDv3gT0Xz3cXYmrQMEoQlr5w6vu&sz=w1600"
+                 data-caption="Stage 2: Tillering Stage">
+          </li>
+          <li class="tl-step">
+            <div class="tl-when"><b>Jan 2026</b><span>Canopy growth</span></div>
+            <div class="tl-body">
+              <h3>03. Stem elongation and anthesis</h3>
+              <p>Tracking boot stage, flag leaf area, spike emergence, and pollen fertility under abiotic stress intervals.</p>
             </div>
-          </div>
-
-          <div class="leadership-item">
-            <img src="https://drive.google.com/thumbnail?id=1oRQHbO1igJxIvSNJpONuRTvua6_B-nK9&sz=w150" alt="Tarunno" class="lead-logo">
-            <div class="lead-info">
-              <h4>Tarunno</h4>
-              <div class="lead-role">General Secretary & Press Secretary</div>
-              <div class="lead-date">2020 – 2021</div>
+            <img src="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w400"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q=s400';"
+                 alt="Green wheat rows forming a canopy" class="timeline-thumb" role="button" tabindex="0" loading="lazy" data-lightbox
+                 data-full="https://drive.google.com/thumbnail?id=1ifgRqEWU7YLQwZ9tcpYOfQh-paoPFf_q&sz=w1600"
+                 data-caption="Stage 3: Heading & Canopy Growth">
+          </li>
+          <li class="tl-step">
+            <div class="tl-when"><b>Feb – Mar 2026</b><span>Harvest evaluation</span></div>
+            <div class="tl-body">
+              <h3>04. Grain filling and physiological maturity</h3>
+              <p>Harvesting, grain yield determination, 1000-grain weight analysis, and statistical variance modeling in R and SPSS.</p>
             </div>
-          </div>
+            <img src="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w400"
+                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b=s400';"
+                 alt="Akib evaluating wheat in the field" class="timeline-thumb" role="button" tabindex="0" loading="lazy" data-lightbox
+                 data-full="https://drive.google.com/thumbnail?id=1etFgW6Q_PMQTlytBzkGuJ0oH-8i3MB-b&sz=w1600"
+                 data-caption="Stage 4: Harvest & Physiological Maturity">
+          </li>
+        </ol>
+      </section>
+
+      <!-- Map -->
+      <section id="map-section" class="sec">
+        <div class="sec-head">
+          <h2>Research trial station</h2>
+          <p>Use the map controls (top right) to switch between satellite imagery and street map.</p>
         </div>
-      </div>
+        <div>
+          <div id="field-map" role="region" aria-label="Map of the NSTU agronomic research field"></div>
+          <p class="map-note">NSTU Agronomic Research Field, Department of Agriculture (22.7932° N, 91.1005° E).</p>
+        </div>
+      </section>
 
-      <div style="text-align: center;">
-        <button class="toggle-lead-btn" id="leadToggleBtn" onclick="toggleLeadership()">+ View Additional Roles</button>
-      </div>
-    </section>
+      <!-- Credentials -->
+      <section id="credentials" class="sec">
+        <div class="sec-head">
+          <h2>Credentials and certifications</h2>
+          <p>Degree status, accredited specializations, and verified technical competencies.</p>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Degree or specialization</th>
+                  <th>Institution or issuing authority</th>
+                  <th>Status or verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>B.Sc. (Hons) in Agriculture</td>
+                  <td><a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">Noakhali Science and Technology University</a></td>
+                  <td><strong>March 2027 (expected)</strong></td>
+                </tr>
+                <tr>
+                  <td>Agriculture, Economics and Nature</td>
+                  <td><a href="https://www.futurelearn.com/certificates/jod6jt9" target="_blank" rel="noopener noreferrer">The University of Western Australia (FutureLearn)</a></td>
+                  <td><a href="https://drive.google.com/open?id=1T4DPHbXgHj5nEaiQ1v_DmbLvX7fzwDO4" target="_blank" rel="noopener noreferrer" class="cert-link">Grade: 91% (ID: jod6jt9)</a></td>
+                </tr>
+                <tr>
+                  <td>Higher Secondary Certificate (HSC)</td>
+                  <td><a href="https://ssnic.edu.bd/" target="_blank" rel="noopener noreferrer">Shahid Syed Nazrul Islam College, Mymensingh</a></td>
+                  <td><a href="https://drive.google.com/open?id=1d2Q7tfL3RsPI7jQMgAuKFPu2Dy86nwGa" target="_blank" rel="noopener noreferrer" class="cert-link">GPA 5.00 / 5.00 (Science)</a></td>
+                </tr>
+                <tr>
+                  <td>Data Science Professional Certification</td>
+                  <td>UniAthena &amp; Cambridge Int. Qualifications (UK)</td>
+                  <td><a href="https://drive.google.com/open?id=1WWybJ9XzJKBBN9dI7jDz4WhZohg_GEcm" target="_blank" rel="noopener noreferrer" class="cert-link">Blockchain ID: 2214-1670-7107</a></td>
+                </tr>
+                <tr>
+                  <td>QGIS Masterclass (Geospatial Analysis)</td>
+                  <td>ResGeo Lab</td>
+                  <td><a href="https://drive.google.com/open?id=10uwrgLf8-zf6DF9l_jP2baPPjRurZ3r3" target="_blank" rel="noopener noreferrer" class="cert-link">Verified completion</a></td>
+                </tr>
+                <tr>
+                  <td>IBM SPSS Statistics Certification</td>
+                  <td>Mind Luster Certification Authority</td>
+                  <td><a href="https://drive.google.com/open?id=1wonxmq69Iy94KkN6gGAxJsawKQ56tgF7" target="_blank" rel="noopener noreferrer" class="cert-link">Certified ID: f082aa96</a></td>
+                </tr>
+                <tr>
+                  <td>R Programming for Data Analytics</td>
+                  <td>Mind Luster Certification Authority</td>
+                  <td><a href="https://drive.google.com/open?id=17Z6UbE-kUpgEWaq9wp4CTwBeY9yOAvLd" target="_blank" rel="noopener noreferrer" class="cert-link">Certified ID: 5b04632f</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="folder-link">
+            <a href="https://drive.google.com/drive/folders/10bv86ow3JNaoyKT2ndKJ-ont7f_sp8EQ" target="_blank" rel="noopener noreferrer" class="cert-link">Open the complete verified certificates folder (Google Drive)</a>
+          </p>
+        </div>
+      </section>
 
+      <!-- Leadership -->
+      <section id="leadership" class="sec">
+        <div class="sec-head">
+          <h2>Leadership and service</h2>
+          <p>Organizational leadership positions across academic bodies.</p>
+        </div>
+        <div>
+          <ul class="lead-list">
+            <li class="lead-row">
+              <img src="https://drive.google.com/thumbnail?id=1PvYw_UCYv_r0S42xHEAlhqj3hii-IONe&sz=w150" alt="Agri Club logo" class="lead-logo" loading="lazy">
+              <div><h3>Agri Club, Dept. of Agriculture, NSTU</h3><div class="lead-role">President</div></div>
+              <div class="lead-date">Sep 2026 – Present</div>
+            </li>
+            <li class="lead-row">
+              <img src="https://drive.google.com/thumbnail?id=1dJMDiVFATcx73bfJFoLnCbXuPFOSy3xz&sz=w150" alt="Environmental Club logo" class="lead-logo" loading="lazy">
+              <div><h3>Environmental Club of Youth Network, NSTU</h3><div class="lead-role">General Secretary</div></div>
+              <div class="lead-date">Dec 2026 – Present</div>
+            </li>
+            <li class="lead-row">
+              <img src="https://drive.google.com/thumbnail?id=1HMtjD4H79bxpUoFyaCDdzgjMYFTKPtVD&sz=w150" alt="NSTU Mental Health Society logo" class="lead-logo" loading="lazy">
+              <div><h3>NSTU Mental Health Society</h3><div class="lead-role">Organizing Secretary</div></div>
+              <div class="lead-date">2024 – 2025</div>
+            </li>
+            <li class="lead-row">
+              <img src="https://drive.google.com/thumbnail?id=1YY-DRkraFj05ryGiqKeUrSCeAdP5Bq6m&sz=w150" alt="SSNIC Science Club logo" class="lead-logo" loading="lazy">
+              <div><h3>SSNIC Science Club</h3><div class="lead-role">Joint Convener</div></div>
+              <div class="lead-date">2019 – 2021</div>
+            </li>
+          </ul>
+
+          <div class="more-leadership" id="moreLead">
+            <ul class="lead-list" style="border-top: none;">
+              <li class="lead-row">
+                <img src="https://drive.google.com/thumbnail?id=1dWd9TNXl35038tHLJ6r24JZnMtHshr4l&sz=w150" alt="GMSA NSTU logo" class="lead-logo" loading="lazy">
+                <div><h3>Greater Mymensingh Students' Association, NSTU</h3><div class="lead-role">Office Secretary</div></div>
+                <div class="lead-date">Dec 2024 – Apr 2026</div>
+              </li>
+              <li class="lead-row">
+                <img src="https://drive.google.com/thumbnail?id=1V7vOfYCy3buB12abOc0D0RKFjDt84Yws&sz=w150" alt="Shobdocutir logo" class="lead-logo" loading="lazy">
+                <div><h3>Shobdocutir</h3><div class="lead-role">Editorial and Publication Secretary</div></div>
+                <div class="lead-date">Sep 2024 – Jun 2025</div>
+              </li>
+              <li class="lead-row">
+                <img src="https://drive.google.com/thumbnail?id=1mfoKE3IfX3RyROKMz5GZaz34v8PcKHPF&sz=w150" alt="NSTU Debating Society logo" class="lead-logo" loading="lazy">
+                <div><h3>NSTU Debating Society</h3><div class="lead-role">Trainee Sub-Executive Member</div></div>
+                <div class="lead-date">Dec 2023 – Sep 2024</div>
+              </li>
+              <li class="lead-row">
+                <img src="https://drive.google.com/thumbnail?id=1oRQHbO1igJxIvSNJpONuRTvua6_B-nK9&sz=w150" alt="Tarunno logo" class="lead-logo" loading="lazy">
+                <div><h3>Tarunno</h3><div class="lead-role">General Secretary and Press Secretary</div></div>
+                <div class="lead-date">2020 – 2021</div>
+              </li>
+            </ul>
+          </div>
+
+          <button class="toggle-lead-btn" id="leadToggleBtn" aria-expanded="false" aria-controls="moreLead">+ View additional roles</button>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- Contact & Footer -->
   <footer id="contact">
-    <div style="max-width: 720px; margin: 0 auto;">
-      <h3 class="serif-font" style="font-size: 24px; color: var(--golden-wheat); margin-bottom: 8px;">Contact & Academic Profiles</h3>
-      <p style="font-size: 14.5px; color: #d8e2dc;">
-        Department of Agriculture, Noakhali Science and Technology University (NSTU), Sonapur, Noakhali-3814, Bangladesh.
-      </p>
-
-      <div class="footer-links">
-        <button onclick="copyEmail()" title="Click to copy email">✉ akibrubayiettahmid@gmail.com (Copy)</button>
-        <a href="https://www.researchgate.net/profile/Akib-Tahmid?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-        <a href="https://www.linkedin.com/in/akib-rubayiet-tahmid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">NSTU Portal</a>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Contact</h2>
+          <address>Department of Agriculture, Noakhali Science and Technology University (NSTU), Sonapur, Noakhali-3814, Bangladesh.</address>
+          <p class="ref-note">Academic references and complete trial datasets are available upon request.</p>
+        </div>
+        <div class="footer-links">
+          <button id="copyEmailBtn" title="Click to copy email">akibrubayiettahmid@gmail.com (copy)</button>
+          <a href="https://akibrtahmid.github.io/" target="_blank" rel="noopener noreferrer">Portfolio (akibrtahmid.github.io)</a>
+          <a href="https://www.researchgate.net/profile/Akib-Tahmid?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+          <a href="https://www.linkedin.com/in/akib-rubayiet-tahmid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/AkibRTahmid" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">NSTU portal</a>
+        </div>
       </div>
-
-      <p class="ref-note">
-        Academic references and complete trial datasets are available upon request.
-      </p>
-
-      <p style="font-size: 12.5px; color: #8fa094; margin-top: 20px;">
-        &copy; 2026 MD. AKIB RUBAYIET TAHMID. Wheat Agronomic & Salinity Stress Research.
-      </p>
+      <p class="copyright">&copy; <span id="yr">2026</span> MD. AKIB RUBAYIET TAHMID. Wheat agronomic and salinity stress research.</p>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-      <img id="lightboxImg" class="lightbox-img" src="" alt="Zoomed Trial Photo">
+  <!-- Lightbox -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
       <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast">Email copied to clipboard!</div>
-  <a href="#" class="back-to-top" id="backToTop" title="Back to top">↑</a>
+  <div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+  <a href="#" class="back-to-top" id="backToTop" title="Back to top" aria-label="Back to top">↑</a>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    function toggleMenu() {
-      document.getElementById('navLinks').classList.toggle('active');
-    }
-    function closeMenu() {
-      document.getElementById('navLinks').classList.remove('active');
-    }
+    // Footer year stays current automatically
+    document.getElementById('yr').textContent = new Date().getFullYear();
 
-    function toggleAbstract() {
-      var abstract = document.getElementById('thesisAbstract');
-      var btn = event.target;
-      if (abstract.style.display === 'block') {
-        abstract.style.display = 'none';
-        btn.innerText = '+ Read Research Abstract';
-      } else {
-        abstract.style.display = 'block';
-        btn.innerText = '− Hide Abstract';
-      }
+    // Mobile menu
+    var menuBtn = document.getElementById('menuBtn');
+    var navLinks = document.getElementById('navLinks');
+    function setMenu(open) {
+      navLinks.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
+    menuBtn.addEventListener('click', function () {
+      setMenu(!navLinks.classList.contains('active'));
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
 
-    function toggleLeadership() {
+    // Abstract toggle
+    document.getElementById('abstractBtn').addEventListener('click', function () {
+      var box = document.getElementById('thesisAbstract');
+      var open = box.style.display === 'block';
+      box.style.display = open ? 'none' : 'block';
+      this.setAttribute('aria-expanded', open ? 'false' : 'true');
+      this.textContent = open ? '+ Read research abstract' : '− Hide abstract';
+    });
+
+    // Leadership toggle
+    document.getElementById('leadToggleBtn').addEventListener('click', function () {
       var more = document.getElementById('moreLead');
-      var btn = document.getElementById('leadToggleBtn');
-      if (more.style.display === 'block') {
-        more.style.display = 'none';
-        btn.innerText = '+ View Additional Roles';
-      } else {
-        more.style.display = 'block';
-        btn.innerText = '− Show Less';
-      }
-    }
+      var open = more.style.display === 'block';
+      more.style.display = open ? 'none' : 'block';
+      this.setAttribute('aria-expanded', open ? 'false' : 'true');
+      this.textContent = open ? '+ View additional roles' : '− Show fewer';
+    });
 
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').innerText = caption;
-      document.getElementById('lightboxModal').style.display = 'flex';
+    // Lightbox
+    var lightbox = document.getElementById('lightboxModal');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lastFocus = null;
+
+    function driveFallback(url) {
+      var m = url.match(/thumbnail\?id=([^&]+)/);
+      return m ? 'https://lh3.googleusercontent.com/d/' + m[1] + '=s1600' : url;
+    }
+    function openLightbox(src, caption, trigger) {
+      lastFocus = trigger || document.activeElement;
+      lightboxImg.onerror = function () {
+        lightboxImg.onerror = null;
+        lightboxImg.src = driveFallback(src);
+      };
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      document.getElementById('lightboxCaption').textContent = caption;
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lightboxClose').focus();
     }
     function closeLightbox() {
-      document.getElementById('lightboxModal').style.display = 'none';
+      lightbox.style.display = 'none';
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-
-    function copyEmail() {
-      navigator.clipboard.writeText('akibrubayiettahmid@gmail.com').then(() => {
-        var toast = document.getElementById('toast');
-        toast.className = 'toast show';
-        setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 2500);
+    document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openLightbox(el.dataset.full, el.dataset.caption, el);
       });
-    }
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+    });
 
-    window.addEventListener('scroll', function() {
-      var btn = document.getElementById('backToTop');
-      if (window.scrollY > 350) {
-        btn.classList.add('show');
+    // Copy email (falls back to opening the mail app if clipboard is blocked)
+    document.getElementById('copyEmailBtn').addEventListener('click', function () {
+      var email = 'akibrubayiettahmid@gmail.com';
+      var toast = document.getElementById('toast');
+      function showToast() {
+        toast.className = 'toast show';
+        setTimeout(function () { toast.className = 'toast'; }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showToast).catch(function () {
+          window.location.href = 'mailto:' + email;
+        });
       } else {
-        btn.classList.remove('show');
+        window.location.href = 'mailto:' + email;
       }
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
+    // Back to top
+    window.addEventListener('scroll', function () {
+      document.getElementById('backToTop').classList.toggle('show', window.scrollY > 350);
+    }, { passive: true });
+
+    // Map
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof L === 'undefined') return;
+
       var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
       });
-
       var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri'
       });
 
-      var map = L.map('field-map', { 
+      var map = L.map('field-map', {
         scrollWheelZoom: false,
         center: [22.7932, 91.1005],
         zoom: 14,
         layers: [satellite]
       });
 
-      var baseMaps = {
-        "Satellite Imagery": satellite,
-        "Street Map": osm
-      };
+      L.control.layers({ "Satellite Imagery": satellite, "Street Map": osm }).addTo(map);
 
-      L.control.layers(baseMaps).addTo(map);
-
-      var nstuMarker = L.marker([22.7932, 91.1005]).addTo(map);
-      nstuMarker.bindPopup("<b>NSTU Agronomic Research Field</b><br>Wheat (<i>Triticum aestivum</i>) Salinity Stress Trial Site.").openPopup();
-      setTimeout(function() { map.invalidateSize(); }, 600);
+      L.marker([22.7932, 91.1005]).addTo(map)
+        .bindPopup("<b>NSTU Agronomic Research Field</b><br>Wheat (<i>Triticum aestivum</i> L., cv. BARI Gom 30) Salinity Stress Trial Site.")
+        .openPopup();
+      setTimeout(function () { map.invalidateSize(); }, 600);
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
+    // Chart (bar colours match the plot layout in the hero)
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Chart === 'undefined') return;
+      Chart.defaults.font.family = "'Instrument Sans', sans-serif";
+      Chart.defaults.color = '#4D5A51';
       var ctx = document.getElementById('salinityChart').getContext('2d');
       new Chart(ctx, {
         type: 'bar',
@@ -1419,19 +1092,23 @@
           labels: ['Control (0 dS/m)', 'Low (4 dS/m)', 'Moderate (8 dS/m)', 'High (12 dS/m)'],
           datasets: [
             {
-              label: 'Grain Yield (t/ha)',
+              label: 'Grain yield (t/ha)',
               data: [4.42, 3.86, 2.94, 1.82],
-              backgroundColor: '#2F5D3A',
+              backgroundColor: ['#1E4A32', '#4E7A3E', '#A9A55A', '#E2CE8E'],
+              borderColor: 'rgba(21, 33, 26, 0.25)',
+              borderWidth: 1,
+              borderRadius: 2,
               yAxisID: 'y'
             },
             {
               type: 'line',
-              label: '1000-Grain Weight (g)',
+              label: '1000-grain weight (g)',
               data: [44.8, 41.2, 35.6, 28.4],
-              borderColor: '#D9A441',
-              backgroundColor: '#D9A441',
-              borderWidth: 2.5,
-              tension: 0.3,
+              borderColor: '#15211A',
+              backgroundColor: '#15211A',
+              borderWidth: 2,
+              pointRadius: 4,
+              tension: 0.25,
               yAxisID: 'y1'
             }
           ]
@@ -1443,7 +1120,8 @@
             y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: 'Yield (t/ha)', color: '#2F5D3A', font: { weight: 'bold' } },
+              title: { display: true, text: 'Grain yield, bars (t/ha)', color: '#1E4A32', font: { weight: '600' } },
+              grid: { color: 'rgba(21, 33, 26, 0.08)' },
               min: 0,
               max: 6
             },
@@ -1451,13 +1129,19 @@
               type: 'linear',
               position: 'right',
               grid: { drawOnChartArea: false },
-              title: { display: true, text: '1000-Grain Weight (g)', color: '#D9A441', font: { weight: 'bold' } },
+              title: { display: true, text: '1000-grain weight, line (g)', color: '#15211A', font: { weight: '600' } },
               min: 15,
               max: 55
-            }
+            },
+            x: { grid: { display: false } }
           },
           plugins: {
-            legend: { position: 'top' },
+            legend: {
+              display: true,
+              position: 'top',
+              align: 'start',
+              labels: { boxWidth: 12, usePointStyle: true }
+            },
             tooltip: { mode: 'index', intersect: false }
           }
         }
@@ -1466,3 +1150,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
